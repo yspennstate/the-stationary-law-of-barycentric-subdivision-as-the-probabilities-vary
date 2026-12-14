@@ -8,4 +8,4 @@ A triangle has six barycentric children. If we favor one child a little at the e
 
 Paper: [the-stationary-law-of-barycentric-subdivision-as-the-probabilities-vary.pdf](the-stationary-law-of-barycentric-subdivision-as-the-probabilities-vary.pdf)
 
-DOI: [10.5281/zenodo.25177327](https://doi.org/10.5281/zenodo.25177327)
+DOI: [10.5281/zenodo.25177326](https://doi.org/10.5281/zenodo.25177326)
