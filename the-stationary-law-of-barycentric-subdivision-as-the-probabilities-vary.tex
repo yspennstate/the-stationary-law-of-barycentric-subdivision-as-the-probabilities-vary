@@ -1,0 +1,999 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,booktabs,graphicx,enumitem}
+\usepackage[margin=1in]{geometry}
+\usepackage{xcolor,tikz}
+\PassOptionsToPackage{hyphens}{url}
+\usepackage[hidelinks]{hyperref}
+\definecolor{ink}{gray}{0}\definecolor{teal}{gray}{0}
+\setlist{leftmargin=*,itemsep=2pt,topsep=4pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\C}{\mathbb C}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\TV}{d_{\rm TV}}
+\newcommand{\LP}{d_{\rm LP}}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\Lip}{\operatorname{Lip}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\id}{\mathrm{Id}}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\im}{\operatorname{Im}}
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\dd}{\,d}
+\title{The stationary law of barycentric subdivision as the probabilities vary}
+\author{Joshua Paik\thanks{Independent researcher.} \and Yitzchak Shmalo\thanks{Einstein Institute of Mathematics and
+the Rachel and Selim Benin School of Computer Science and Engineering, The Hebrew University of Jerusalem, Jerusalem,
+Israel. Work done while in research partnership with Axia (BRAG Research Partnership).
+\texttt{yitzchak.shmalo@mail.huji.ac.il}}}
+\date{December 14, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+A triangle has six barycentric children. If we favor one child a little at the expense of another, how much does the distribution of the limiting shape change? We prove continuity of the marked law on the closed probability simplex, including a boundary edge on which stationarity fails to specify a unique measure. Near equal weights the law has a density which varies analytically in a fractional Sobolev space. The change in the law, measured even in the L\'evy--Prokhorov metric, determines the size of the bias up to constant factors. We compute its first-order term. We also prove stability under countably many rational insertions. For a fixed driving law, a logarithmic weight on arithmetic height suffices for stability in total variation and every smaller order fails. For time-dependent laws we obtain an exact summability criterion.
+\end{abstract}
+
+\section{What changes when we favor one child?}
+Mark the corners of a triangle by $0,1,z$. One child has vertices $0,1/2,(1+z)/3$. Restoring the first two marks to $0,1$ sends $z$ to $Bz=2(1+z)/3$. Permuting the marks first gives the six maps
+\[
+ g_A=BA,\qquad A\in K=\langle J,S\rangle,\qquad Jx=1-x,\quad Sx=1/x.
+\]
+On the boundary $X=\mathbb P^1(\R)$ the three points are collinear. The middle point still has a position relative to the other two. Forgetting their names folds $X$ onto $[0,1/2]$, where the coordinate is the shorter adjacent gap divided by the full span.
+\begin{center}
+\begin{tikzpicture}[scale=.88, line join=round]
+\coordinate (a) at (0,0);\coordinate (b) at (4,0);\coordinate (c) at (1.4,2.12);
+\coordinate (g) at (1.8,.70667);
+\fill[teal!18] (a)--(2,0)--(g)--cycle;
+\draw[ink,thick] (a)--(b)--(c)--cycle;
+\draw[ink!60] (a)--(2.7,1.06) (b)--(.7,1.06) (c)--(2,0);
+\draw[teal,very thick] (a)--(2,0)--(g)--cycle;
+\fill[teal] (g) circle(1.8pt) node[right,yshift=6pt] {\small $G$};
+\node[below] at(a) {$0$}; \node[below] at(b) {$1$};\node[above] at(c) {$z$};
+\node[below] at(2,0){$\frac12$};
+\draw[->,ink,thick] (4.5,.67)--(6.4,.67) node[midway,above]{\small $\times\,2$};
+\fill[teal!18] (7,0)--(11,0)--(10.6,1.4133)--cycle;
+\draw[teal,very thick] (7,0)--(11,0)--(10.6,1.4133)--cycle;
+\node[below] at(7,0){$0$};\node[below] at(11,0){$1$};
+\node[above] at(10.6,1.4133){$Bz$};
+\end{tikzpicture}
+\end{center}
+McMullen's numerical experiment \cite[Fig.~5]{Mc} suggests that the boundary measure has a density. Diaconis and Miclo \cite[pp.~2--3 of the expanded version]{DM} raise the same issue for the folded chain. Even if the law varies continuously in the weak topology, a small change of weights can turn one singular measure into a mutually singular one. We need a way to see changes on arbitrarily small sets.
+\newpage
+\subsection{The results}
+Use the angle $\theta$ of $x-\omega y$ for the line $[x:y]$, with $\omega=e^{i\pi/3}$. Write
+\[
+ m=d\theta/\pi,\quad d(\theta,\phi)=|\sin(\theta-\phi)|,\quad
+ u_A=1/6,\qquad \cD(w)=\sum_A w_A\log(6w_A).
+\]
+We use natural logarithms and $0\log 0=0$. Let $\Delta$ be the closed simplex of probabilities on $K$. Put $\cB=\{w\in\Delta:\cD(w)<1/2000\}$. A stationary law satisfies
+\begin{equation}\label{eq:stat}
+ \nu_w=\sum_A w_A(g_A)_*\nu_w .
+\end{equation}
+Write $W_j$ for Wasserstein distance of order $j$, $\TV$ for the supremum of the absolute difference on Borel sets, and $\LP$ for the least thickening and mass error in the sense of \S\ref{sec:lp}.
+
+\begin{theorem}[The whole simplex]\label{th:global}
+There is exactly one continuous choice $w\mapsto\nu_w$ of stationary probabilities on $\Delta$, in $\LP$ or equivalently in any $W_j$, $1\le j<\infty$. It is the Cesàro limit of iterating from angular length. The only ambiguity in stationarity occurs on the edge supported on $B,BJ$ and at two further vertices. At every fixed $p\in\Delta$, $W_1(\nu_p,\nu_q)=O_p(\|p-q\|_1)$ and $\LP(\nu_p,\nu_q)=O_p(\delta\log(1/\delta))$ for $\delta=\|p-q\|_1\to0$ (Corollary~\ref{cor:all}). In the interior the map is locally analytic against H\"older tests of sufficiently small positive order. There are open sets of strictly positive weights on which the law is singular.
+\end{theorem}
+
+\begin{theorem}[The density and the inverse problem]\label{th:strong}
+For $w\in\cB$, $\nu_w$ is equivalent to angular length. Its density is locally real analytic as a function of $w$ with values in $W^{s,p}(X)$ for some $0<s<1$ and $p>1$. For each compact $F\subset\cB$ and $w,q\in F$,
+\begin{equation}\label{eq:sand}
+ \frac{\|w-q\|_1}{15200}\ \le\ \frac{W_1(\nu_w,\nu_q)}2
+ \ \le\ \LP(\nu_w,\nu_q)\ \le\ \TV(\nu_w,\nu_q)
+ \ \le\ C_F\|w-q\|_1 .
+\end{equation}
+In fact the first inequality holds when $\|w-u\|_1\le .05$ and $\nu_q$ is \emph{any} stationary choice at any $q\in\Delta$. Five real moment equations recover the five free parameters. The first variation of $\LP$ is given by Theorem~\ref{th:lp}.
+\end{theorem}
+
+Appendix~\ref{sec:larger} enlarges the range to $\cD(w)<7/8000$. In particular, one may transfer any amount $|t|\le .012$ between any two equal markings at $u$. Indeed the cost is increasing in $|t|$ and at $.012$ is below $.000865$.
+
+For $u$, write $\pi_K$ for the folding just described. The law of the flat chain is $(\pi_K)_*\nu_u$, equivalent to length and with the same Sobolev conclusion. Indeed, if $\sigma=\frac16\sum_A A_*\nu_u$, then $\nu_u=B_*\sigma$ and $\sigma$ is invariant under the markings. A stationary folded law lifts to such a $\sigma$ by spreading its mass uniformly over each orbit. Folding sums the six restrictions in smooth coordinates with nonvanishing Jacobian, which preserves the asserted regularity. The inverse statement in Theorem~\ref{th:strong} concerns the \emph{marked} law.
+
+\subsection{New maps and time-dependent probabilities}
+Let $\Gamma=\mathrm{PGL}_2(\Q)$. Represent $g\in\Gamma$ by its primitive integral matrix $G$, unique up to sign. Define $H(g)=2\max_{i,j}|G_{ij}|$. Set
+\[
+ \|\mu\|_\kappa=\sum_{g\in\Gamma} H(g)^\kappa|\mu(g)|,\qquad
+ T_\mu=\sum_g\mu(g)g_*,\qquad \mu_w=\sum_A w_A\delta_{BA}.
+\]
+Here and below we use $T_\mu$ also on densities relative to $m$. The size of a rational insertion depends on its arithmetic height as well as on its probability.
+
+
+\begin{theorem}[Rational perturbations]\label{th:pert}
+Fix $w\in\cB$ and $\kappa>0$. For some $\delta,s>0$ and $p>1$, all probability laws $\mu$ with $\|\mu-\mu_w\|_\kappa<\delta$ have a unique stationary law equivalent to $m$. Its density admits a holomorphic extension into $W^{s,p}$ on the corresponding ball of complex laws of total mass one.
+
+More generally, let $\boldsymbol\mu=(\mu_1,\mu_2,\ldots)$ belong to this ball in the supremum norm over the times. Then
+\begin{equation}\label{eq:time}
+ T_{\mu_1}\cdots T_{\mu_j}m \longrightarrow f(\boldsymbol\mu)m
+\end{equation}
+exponentially in $W^{s,p}$, uniformly on a smaller ball. The limit is holomorphic in the entire sequence. For real probability laws it is the weak limit from any initial probability. The first index in \eqref{eq:time} is the outermost map.
+\end{theorem}
+
+For absolute continuity alone, \S\ref{sec:log} reduces the weight $H^\kappa$ to $\log H$ for a fixed driving law and proves sharpness of this order. Theorem~\ref{th:time} gives the exact summability condition for time-dependent rational perturbations. In particular one may add any fixed finite list of rational matrices at small probabilities, even when all initially have weight zero. Replacing a generator by a nearby real matrix is a different perturbation. Section~\ref{sec:boundary} treats weak stability under this change and shows why a restriction on newly admitted maps matters for absolute continuity.
+
+\subsection{Relation to previous work}
+Avila, Eskin and Viana \cite{AEV} prove continuity of the Lyapunov spectrum for compactly supported laws in arbitrary dimension under weak convergence together with convergence of the supports. Their observable is the spectrum. Here the observable is the entire distribution of directions, and some of our limits lose support. Our conclusions concern a particular two-dimensional family. In particular Theorem~\ref{th:pert} does not give a density theorem in the topology of \cite{AEV}.
+
+For strongly irreducible proximal products, Chalhoub, Goverse, Lamb and Rasmussen \cite[Theorem 2.6 and the paragraph following it]{CGLR} obtain analytic dependence in the dual of a H\"older space, with total variation on the driving law. Analyticity \emph{in output total variation} is much more restrictive. Consider the maps $x/3$ and $(2+x)/3$ on $[0,1]$. The asymptotic frequency of the first digit recovers its probability almost surely. Distinct probabilities therefore give mutually singular laws, even as the probabilities approach each other.
+
+The absolute continuity problem has a separate history. Bourgain \cite{Bo} uses expansion to produce regular measures at infinity. Kittle \cite{Ki} gives a sufficient entropy condition. The dimension formula of Hochman and Solomyak \cite{HS} also points to the importance of entropy. Full dimension alone would leave the density question unanswered. We give the argument for the particular walk of \cite{Mc}, leaving the wider Conjecture 1.7 there aside.
+
+\paragraph{The idea of the proof.}
+The markings are symmetries of an equilateral triangle. They reduce the mean stretch of a vector. At the same time, they leave records in two finite geometries. Reduction modulo three usually reveals a vertex. Reduction modulo two helps distinguish the two edges at that vertex. These two pieces of information bound the probability of an individual projective product, even when many words have the same product.
+
+Two graphs crossing transversely cancel on a high Fourier band. For the remaining pairs a near tangency forces the relative matrix to be almost parabolic. The arithmetic cost of such pairs depends on the primitive determinant of the product. We let that same determinant decide how long to run the walk. This is what allows a small number of arbitrary rational steps to interrupt the six markings.
+
+The density at equal probabilities, with explicit Sobolev exponents and an integer verification, is the subject of the companion paper~\cite{PS}.
+
+\section{A stationary law on the closed simplex}\label{sec:global}
+Put $R=JS$. Four of the steps have two real eigenlines with different absolute eigenvalues. Direct substitution gives the following table.
+\begin{center}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Step & $B$ & $BJ$ & $BRJ$ & $BR^2J=BS$\\
+\midrule
+Attracting line & $2$ & $4/5$ & $2$ & $(1+\sqrt7)/3$\\
+Repelling line & $\infty$ & $\infty$ & $1/3$ & $(1-\sqrt7)/3$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The remaining maps $BR,BR^2$ are elliptic with squared trace divided by determinant $8/3,1/6$. Both are conjugate to irrational rotations. Indeed, for a rational multiple of $\pi$, $4\cos^2\theta$ is an algebraic integer. Their fixed points in the upper half-plane are $(2+i\sqrt2)/3$ and $(5+i\sqrt{23})/6$, respectively.
+
+\subsection{Where stationarity gives a choice}
+An atom of maximal mass gives a finite set of atoms of that mass, permuted by every step of positive probability. A finite invariant set for a map in the table lies in its two eigenlines. An irrational rotation has none. With two or more steps the only possible common finite orbits in the table are $\{\infty\}$ for $B,BJ$ and $\{2\}$ for $B,BRJ$.
+
+For $B,BJ$ the finite coordinate is acted on by affine contractions of absolute slope $2/3$. Choose their unique stationary law on $\R$, denoted $\alpha_w$. It varies continuously even at the two ends by the convergent series of affine compositions, with a uniform geometric tail. On the open edge it has no atoms by the finite orbit observation. Every other stationary law is a mixture with $\delta_\infty$.
+
+For $B,BRJ$ with both weights positive the unique law is $\delta_2$. Otherwise the normalized restriction off $2$ would be stationary for two affine maps of absolute slope $3/2$ in the coordinate $1/(x-2)$. Run two independent starting samples with common letters. Their difference in absolute value grows by $(3/2)^n$, yet remains tight. The samples must coincide almost surely, forcing a common second fixed point. At a single step in the table choose the attracting mass. At an elliptic vertex take the conjugate of uniform angular measure under the conjugacy to a rotation.
+
+For completeness consider the remaining supports of size at least two. Use representatives of absolute determinant one. Their semigroup is unbounded. This follows by taking powers for any step in the table. For the two elliptics, a bounded semigroup would have compact group closure (the inverses are limits of positive powers), hence an invariant inner product by averaging. The resulting common center contradicts the distinct fixed points above.
+
+If $\nu$ is stationary, $(g_1\cdots g_n)_*\nu$ is a measure-valued martingale for independent steps, converging weakly almost surely by a countable dense set of tests. Almost every sequence contains every positive-probability finite word. Its prefix norms are unbounded, since a bound would bound every consecutive subproduct by the square of that bound. Along a subsequence the matrices divided by their norms tend to a rank-one matrix. Every atomless input converges along that subsequence to the same image point mass, since the kernel is a single line. Two stationary laws thus have equal martingale limits and equal expectations. Existence follows throughout from Cesàro averages on a compact space. This proves uniqueness in all remaining cases. The choices above agree with Cesàro iteration from $m$, including on the affine edge and at the vertices.
+
+\subsection{Why the repelling mass cannot appear in a limit}
+If $w_n\to w$, any weak limit of stationary laws is stationary at $w$, by passing to the limit in \eqref{eq:stat}. Only the exceptional supports require more. Take $E=\{B,BJ\}$ or one of the singletons $\{BRJ\},\{BS\}$. Suppose the mass $\epsilon_n$ outside $E$ is positive and tends to zero. Write $P_n,Q_n$ for pushforward averages conditional on being inside and outside $E$, respectively. Then
+\[
+ \nu_{w_n}=\sum_{\ell\ge0}\epsilon_n(1-\epsilon_n)^\ell P_n^\ell Q_n\nu_{w_n}.
+\]
+Pass to a subsequence where the outer probabilities defining $Q_n$ and the laws converge. In the affine case, all outside poles are $0$ or $1$. The limiting mixture of $\alpha_w$ and $\delta_\infty$ charges neither, also at the endpoints. Thus the limiting $Q_n\nu_{w_n}$ gives no mass to $\infty$. For a singleton in the last two columns, no other step sends either eigenline to its repeller. To check this, apply $B^{-1}$ to the repeller, obtaining $-1/2$ or $-(1+\sqrt7)/2$, and compare with the six images under $K$ of each eigenline. Again the limiting input after the outside step avoids the repeller.
+
+In a coordinate putting the repeller at infinity, these inputs are tight. On bounded sets the inside affine contractions approach their stationary laws uniformly, since all slopes have modulus bounded strictly below one and the translations are bounded. The geometric run length tends to infinity in probability. This proves convergence to the chosen law. Sequences staying on $E$ were treated above. The interior is dense, so the continuous choice is unique. On the compact circle weak convergence is equivalent to convergence in each of the stated metrics.
+
+\subsection{Growth and contraction}
+For a unit vector $v_x$ on a line $x$, set
+\[
+ \lambda(w)=\int\sum_A w_A\log |g_Av_x|\,d\nu_w(x),
+ \qquad d(gx,gy)=\frac{d(x,y)}{|gv_x|\,|gv_y|}.
+\]
+Here $g$ is always normalized to absolute determinant one when computing stretch. The second identity is preservation of absolute area. The first expression varies continuously on $\Delta$.
+
+We give a short positivity argument in the interior. For $0<t<1$, the kernel $-\log|1-te^{2i(x-y)}|$ in angles has the absolutely convergent cosine expansion with coefficients $t^k/k$, $k\ge1$. Subtract the energy of $\nu_w$ from the average energy of $(g_A)_*\nu_w$. By stationarity the result is
+\[
+ \sum_{k\ge1}\frac{t^k}{k}\sum_A w_A
+ \left|\widehat{(g_A)_*\nu_w}(k)-\widehat\nu_w(k)\right|^2.
+\]
+As $t\uparrow1$ the energy difference tends to $2\lambda(w)$ by the area identity. Indeed the squared kernel argument is $(1-t)^2+4t\,d(x,y)^2$, so the differences of the logarithms are uniformly bounded, and the diagonal has zero mass. Equality to zero would make every step preserve $\nu_w$, impossible for an atomless law invariant under $B$. Thus $\lambda(w)>0$.
+
+Write $G_n$ for a random product. The quantities $n^{-1}\E\log|G_n v_x|$ tend uniformly to $\lambda(w)$ at an interior law. They integrate the one-step mean against the Cesàro averages from $x$, and any subsequential weak limit, even for varying $x$, is stationary. A fixed block then has strictly positive mean log stretch for every input. Taylor expansion of its bounded log stretch gives, for some $a>0$, $C<\infty$, $\rho<1$,
+\begin{equation}\label{eq:weak}
+ \sup_x\E |G_n v_x|^{-2a}\le C\rho^n,\qquad
+ \E d(G_nx,G_ny)^a\le C\rho^n d(x,y)^a .
+\end{equation}
+Iterate independent blocks and use Cauchy--Schwarz. The strict block estimate persists when nearby complex weights of total mass one are replaced by their absolute values in the sum. On tests of H\"older order $a\le1$, consecutive iterates from $m$ then differ by $O(\rho^n)$ in the dual norm, by subtracting a constant before integrating against the innermost mass-zero difference. Their polynomial sequence converges holomorphically. Lipschitz tests are included, giving local $W_1$ Lipschitz dependence by duality.
+
+\begin{lemma}\label{lem:sing}
+For a finite law with unique stationary probability and positive mean stretch $\lambda$ as above, Shannon entropy $h<2\lambda$ implies singularity of its stationary law.
+\end{lemma}
+\begin{proof}
+Choose $\epsilon>0$ with $h+\epsilon<2(\lambda-\epsilon)$. The same block proof, valid by the uniform Cesàro argument under uniqueness, now centering the log stretch at $\lambda-\epsilon$, gives a uniformly exponentially small probability of $|G_n v_x|<e^{(\lambda-\epsilon)n}$. With probability tending to one, a word has mass at least $e^{-n(h+\epsilon)}$ by the law of large numbers. Couple a fixed starting point to a stationary one using the same word. Except with probability tending to zero, the output distance is at most $e^{-2(\lambda-\epsilon)n}$. Balls of that radius around the at most $e^{n(h+\epsilon)}$ fixed-start images have summable total lengths over $n$. Their limsup has full stationary mass and zero length.
+\end{proof}
+At the $B$ vertex $\lambda=\frac12\log(3/2)$ and the entropy is zero. Continuity gives the required open sets in the interior, completing the qualitative part of Theorem~\ref{th:global}.
+
+
+\section{How much probability can one product carry?}\label{sec:code}
+We turn to Theorem~\ref{th:pert}. The proof occupies the next three sections. We conjugate by $B^{-1}$, so that the original steps become $AB$. Fixed rational conjugation changes the primitive height by at most a constant factor in either direction. Its pushforward is bounded on $W^{s,p}$ by change of variables and the Lipschitz bound for the Jacobian. Here $W^{s,p}$ uses the double integral of $|f(x)-f(y)|^p/d(x,y)^{1+sp}$ in addition to the $L^p$ norm.
+
+Use the integral representatives
+\[
+ J=\begin{pmatrix}-1&1\\0&1\end{pmatrix},\quad S=\begin{pmatrix}0&1\\1&0\end{pmatrix},\quad
+ B=\begin{pmatrix}2&2\\0&3\end{pmatrix},\qquad b=B/\sqrt6.
+\]
+Fix the positions and values of $k$ other rational steps in a word of length $n$. Call these the insertions. The other $l=n-k$ letters are independent $AB$ of law $w$. Write $W$ for the integral product using primitive insertions $C_i$, $G$ for its primitive part, $D=|\det G|$, $g=G/\sqrt D$ up to sign. The quantities that determine our stopping time are
+\[
+ D,\qquad \|g\|^2,\qquad\text{and the product mass }p_g .
+\]
+All real norms use $|x-\omega y|$. The distinction between a word and the map it represents is essential.
+
+\begin{lemma}[A typical product]\label{lem:typ}
+For $w\in\cB$ there are $\eta,c>0$ such that, uniformly for fixed insertions with $\sum_i\log H(C_i)\le\eta n$, we can retain a subprobability of mass $1-O(e^{-cn})$ satisfying
+\begin{equation}\label{eq:typ}
+ p_g\le D^{-4/5}e^{-.1858n},\qquad \|g\|^2\le e^{.185n}.
+\end{equation}
+Here $p_g$ is the total retained mass at $g$. In addition, a spatial cutoff at any fixed exponential scale $e^{-\varepsilon n}$ costs exponentially little mass, uniformly in the input. More precisely, after decreasing $\eta$ depending on $\varepsilon>0$,
+\begin{equation}\label{eq:ratio}
+ \sup_{|v|=1}\PP_w\{\|g\|/|gv|>e^{\varepsilon n}/2\}\ll e^{-c_\varepsilon n}.
+\end{equation}
+\end{lemma}
+
+\subsection{Reading a word backwards and decoding it forwards}
+We first work under the uniform law. A projective line modulo a prime is obtained by taking a vector primitive at that prime and reducing. We use auxiliary lines at $2$ and $3$. Only finitely many of their digits enter any given calculation. At $3$ choose the coordinate column whose image under $G$ is primitive at $3$, breaking a tie by the first column. At $2$ take a uniform projective line conditioned on its primitive vector having primitive image under $G$ at $2$. The conditioning event has probability at least $2/3$, since the kernel modulo two has at most one projective point. These choices depend only on the final product. All candidate words for that product use the same auxiliary data.
+
+Read the true product from right to left, reducing the vector to a primitive vector at each step. At either prime the total number of factors removed equals the valuation of the gcd of the entries of $W$. Indeed the final primitive matrix $G$ sends the chosen input to a primitive vector at that prime. At a subdivision step let $Y$ denote the current input line at the prime in question. One factor of $3$ is gained precisely when $Y=-1\bmod 3$, and one factor of $2$ precisely when $Y=\infty\bmod 2$. Denote these indicators by $I_3,I_2$. No second factor at the same prime is possible since $\det B=6$. With $E=\sum_i\log|\det C_i|$ this gives
+\begin{equation}\label{eq:content}
+ \log D\le l\log6+E-2\sum_{\rm subdivision}(I_2\log2+I_3\log3).
+\end{equation}
+
+Now give the product to a decoder, who peels off the leftmost letter by cancellation over $\Q$. At each stage the output lines of the remaining product are known. Modulo three all markings fix $-1$ and permute $0,1,\infty$. Unless $I_3=1$, $B$ sends the input to $\infty$ and the output reveals $j=A\infty$. In each uninterrupted string the exceptional inputs form a rightmost run, since a nonexceptional input gives a nonexceptional output. Give a run of length $b_0$ the coding weight $(1-a)a^{b_0}$ with $a=3^{-3/5}$. For each exceptional letter guess $j$ uniformly from the three labels. Thus the total extra negative log weight is at most
+\[
+ (k+1)\log\frac1{1-a}+\frac85\log3\sum I_3.
+\]
+
+Knowing $j$ leaves two possible markings. The three labels are permuted in the same way over both fields. If the output at two equals $j$, split the weight in half. Otherwise assign $4/5$ to the marking sending $0$ to the output and $1/5$ to the other. For the true letter the following table gives its negative log weight $\ell$ and the corrected cost $X_2=\ell-\frac85 I_2\log2$.
+\begin{center}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+$BY\bmod 2$ & $0$ & $1$ & $\infty$\\
+\midrule
+Probability with uniform input & $2/3$ & $1/6$ & $1/6$\\
+$\ell$ & $\log(5/4)$ & $\log5$ & $\log2$\\
+$X_2$ & $\log(5/4)$ & $\log5-\frac85\log2$ & $-\frac35\log2$\\
+\bottomrule
+\end{tabular}
+\end{center}
+In particular $I_2=1$ exactly in the last two columns. For fixed output and auxiliary data the coding weights sum to at most one, by successive splitting and deletion of inconsistent branches. If $L$ is the negative log weight of a true word, \eqref{eq:content} gives the cancellation
+\begin{equation}\label{eq:joint}
+ L+\tfrac45\log D\le \tfrac45(l\log6+E)+\sum X_2+(k+1)\log\frac1{1-a}.
+\end{equation}
+The very letters at which the first vertex is hidden reduce the primitive determinant. We can pay for their missing information out of that reduction.
+
+\subsection{Why the costs concentrate}
+Here are details of the uniform line calculation. Use the probability $\lambda_2$ on $\mathbb P^1(\Q_2)$ obtained by projecting additive Haar probability on $\Z_2^2$. Equivalently the lines are uniform at every finite level. With probability $2/3$ the input is $[x:1]$, with $x$ uniform in $\Z_2$, and otherwise it is $[1:2z]$, with $z$ uniform. The images under $B$ are
+\[
+ [2(x+1)/3:1],\qquad [1:3z/(1+2z)] .
+\]
+The last fractional linear change permutes the residues at each level. This proves the table and uniformity within each output branch. A fresh uniform marking restores $\lambda_2$ even conditional on the branch, because it is invertible over $\Z_2$ and permutes the three branches transitively.
+
+Consequently weighting a step by $e^{tX_2}$ and averaging over the uniform marking sends $\lambda_2$ to $e^{\psi(t)}\lambda_2$, with $\psi(t)$ the logarithm of the moment generating function in the table. An insertion $C$ sends $\lambda_2$ to a measure at most $2^{v_2(\det C)}\lambda_2$. Before projection the image is uniform on the sublattice $C\Z_2^2$ of that index. Positivity and iteration give, with $\bar X=\psi'(0)$,
+\[
+ \PP_u\Big\{\sum X_2>l(\bar X+.009)\Big\}
+ \le \tfrac32\exp\{E-l[.12(\bar X+.009)-\psi(.12)]\}.
+\]
+The prefactor permits the product-dependent conditioning at two. The numerical inequalities used here are
+\[
+ .12(\bar X+.009)-\psi(.12)>.000531,\qquad
+ \tfrac15\log6-\bar X>.1955038.
+\]
+On the retained set, \eqref{eq:joint} bounds the number of candidate words by the exponential of the upper bound for $L$. Multiply by $6^{-l}$, then average over the auxiliary choice for this product. Fractional retention is allowed.
+
+To return to $w$, retain only words with likelihood $\prod(6w_A)\le e^{.000505l}$, the product being over the original letters. The removed $w$-mass is exponentially small by the bounded independent sum inequality since $\cD(w)<.0005$. All uniform costs of discarded mass and all retained point masses can now be multiplied by $e^{.000505l}$. In particular
+\[
+ p_g\le D^{-4/5}\exp\left\{-(.1955038-.009-.000505)l+
+ \tfrac45 E+(k+1)\log\frac1{1-a}\right\}.
+\]
+Since $E\le2\eta n$ and $k\le\eta n/\log2$, the bound in \eqref{eq:typ} follows for small enough $\eta$ and large $n$. As with every exponential exceptional-set bound here, finitely many initial lengths can be discarded at the cost of a constant.
+
+\subsection{The real geometry of the same six letters}
+In the coordinate $z=x-\omega y$, $Jz=-\bar z$ and $Bz=(2+\omega)z-\omega\bar z$. The markings are isometries. Put
+\[
+ Y=\log|bAv|^2,\qquad F(v)=\cos(6\arg z),\qquad a_0=\frac{20}{3\cdot344}
+\]
+for a unit $v$. We have $|Y|<.8$, since $\|b\|^2=(4+\sqrt7)/3$. Multiplying the squared stretches over the three rotations yields
+\[
+ U(\theta)=\frac{344+2\re((2+\omega)^3e^{6i\theta})}{216}.
+\]
+Indeed the cross terms have the three cube-root phases. The other triple gives $U(-\theta)$. Using $\re((2+\omega)^3)=10$ and the arithmetic-geometric mean gives
+\begin{equation}\label{eq:mean}
+ .117<\tfrac13\log\frac{344-14\sqrt7}{216}\le\E_u Y
+ \le \tfrac13\log(344/216)+a_0 F(v).
+\end{equation}
+
+We use $\E_u F(bAv)\le1/3$. For an exact verification restrict by symmetry to $v=(t,2+2t)$, $t\ge0$, including the limit at infinity. For the six $(x_i,y_i)=BA_i v$ put
+\[
+ Q_i=x_i^2-x_i y_i+y_i^2,\quad h_i=2x_i-y_i,\quad D_i=2Q_i^3,\quad
+ N_i=h_i^6-6Q_ih_i^4+9Q_i^2h_i^2-2Q_i^3.
+\]
+Then $F(bA_i v)=N_i/D_i$. The polynomial $2\prod D_i-\sum_i N_i\prod_{j\ne i}D_j$ has degree 34 and all 35 coefficients positive. Appendix~\ref{sec:verify} supplies the exact check.
+
+We also need a second moment. The reciprocal stretch on a triple is a Poisson kernel at radius $1/\sqrt7$ sampled at three equally spaced phases, since the squared stretch has the form $(8-2\sqrt7\cos\phi)/6$. Only multiples of three survive in the Poisson series. Hence
+\[
+ \E_u e^{-Y}\le \frac{1+7^{-3/2}}{1-7^{-3/2}}<\frac98,\quad
+ \E_u e^Y=\frac43,\quad
+ \E_u Y^2\le \frac43+\frac98-2.
+\]
+The last inequality uses $y^2\le e^y+e^{-y}-2$. For $Z=Y+a_0(F(bAv)-F(v))$ it follows that
+\[
+ \E_u Z<.161582,\qquad \operatorname{Var}_u Z
+ \le(\sqrt{4/3+9/8-2}+.02)^2<.486,\qquad |Z-\E_u Z|<1.64 .
+\]
+Taylor's formula gives $\log\E_u e^{t(Z-\E_u Z)}\le .486t^2e^{1.64t}/2$ for $t>0$. At $t=.045$,
+\[
+ t(.185-.161582)-.486t^2 e^{1.64t}/2>.000524 .
+\]
+All inequalities hold at each input. Read each string of $Ab$ from the right, pairing it into $bA$ steps between one initial $b$ and one final isometry. The corrections telescope within the string. Endpoint costs over all strings are $O(k+1)$, and insertions cost $O(\eta n)$ in log squared norm since $\|C/\sqrt{|\det C|}\|\ll H(C)$. Iterating the conditional exponential estimate, testing two orthogonal unit vectors and allowing a factor two for the squared operator norm gives an exceptional uniform mass $O(\exp(-.000524n+O(\eta n)))$. The likelihood cutoff above still leaves exponential decay. This proves the stretch assertion.
+
+Finally $\|w-u\|_1\le\sqrt{2\cD(w)}<.032$ by Pinsker's inequality. Thus $\E_wY>.091$, and Hoeffding's exponential inequality gives
+\[
+ \sup_v \E_w|bAv|^{-1/2}\le \exp(-.091/4+1.6^2/128)<1 .
+\]
+For the successive partial products $g_j$ read from the right, this implies $\E_w|g_jv|^{-1/2}\ll e^{O(\eta n)}$ uniformly for $j\le n$ by the same grouping. Write $g_jv^\perp=t_jg_jv+z_j$ with $z_j\perp g_jv$. Then $|z_j|=|g_jv|^{-1}$. Projecting after the next normalized step $M$ gives $|t_{j+1}-t_j|\le\|M\|^2|g_jv|^{-2}$. Therefore
+\[
+ \frac{\|g\|}{|gv|}\ll 1+e^{O(\eta n)}\sum_{j=0}^n|g_jv|^{-2}.
+\]
+Take the quarter power, sum expectations and apply Markov's inequality. This proves \eqref{eq:ratio} and Lemma~\ref{lem:typ}.
+
+
+\section{Counting the pairs that survive a Fourier projection}\label{sec:band}
+Take a smooth symbol $\psi$ supported on $1/2\le |t|\le2$. On the basis $e^{2ijx}$ the operator $P_N$ has multiplier $\psi(j/N)$. For any smooth compactly supported symbol its kernel at scale $N$ satisfies
+\begin{equation}\label{eq:kernel}
+ \left|\sum_j\psi(j/N)e^{2ijx}\right|\ll_M N(1+N\dist(x,\pi\Z))^{-M}.
+\end{equation}
+This follows by taking $M$ finite differences, together with the trivial bound. In particular $P_N$ is uniformly bounded on every $L^p$, including the endpoints.
+
+\subsection{A lattice count}
+\begin{lemma}\label{lem:count}
+Fix a signed determinant of magnitude $D$ and integral matrices $G,H$ with this determinant and norms at most $2\sqrt D\,R_0$, $R_0\ge1$. Write $k=G^{-1}H$ and $\beta(k)=\min_{\pm}\|k\mp I\|$. For $a,u_0>0$ the number of ordered pairs with
+\[
+ 0<\beta(k)\le a,\qquad \min_{\pm}|\tr k\mp2|\le u_0
+\]
+is $\ll_\epsilon [D(1+a)]^\epsilon DR_0^2 a(1+Du_0)$ for every $\epsilon>0$.
+\end{lemma}
+\begin{proof}
+Write $k=M/q$ with least positive denominator. Then $q\mid D$, $\det M=q^2$, and $M$ is primitive since a common prime factor would divide $q$. Its entries are within $O(qa)$ of those of $\pm qI$, so $qa\gg1$. There are $O(1+qu_0)$ traces. For a given trace, the first diagonal entry has $O(qa)$ choices and determines the second. Factor
+\[
+ M_{12}M_{21}=M_{11}M_{22}-q^2.
+\]
+For nonzero right side the divisor bound costs an arbitrarily small power of $D(1+a)$. For zero the first diagonal satisfies a fixed quadratic and the free off-diagonal entry has $O(qa)$ choices.
+
+For a fixed $M$ both rows of $G$ belong to $\Lambda=\{v\in\Z^2:vM=0\bmod q\}$. Smith normal form, with elementary divisors $1,q^2$, gives index $q$. Write a longer row as $\ell v$ where $v$ is primitive in $\Lambda$, so $\ell\mid D/q$. Both rows have ordinary Euclidean length at most $T=C\sqrt D R_0$. Unoriented lines of such $v$ are separated in angle by at least $q\ell^2/T^2$ by taking determinants. Each line supplies at most two primitive vectors. For the other row the choices differ by multiples of $v$ and have length at most $\ell |v|$, giving at most $2\ell+1$ choices. For fixed $\ell$ this costs $O(\ell+T^2/(q\ell))=O(DR_0^2/q)$. The other matrix is determined. Sum over the divisors $\ell,q$, absorbing their counts by the divisor bound.
+\end{proof}
+
+\subsection{Tangency on the circle}
+Work in one group of products with the same signed primitive determinant and $R_0\le\|g\|<2R_0$. Put
+\[
+ L_0=N/R_0^2,\quad W_0=e^{\varepsilon n},\quad
+ a_g(x)=\xi\left(W_0^2|gv_x|^2/R_0^2\right),
+\]
+where $v_x=(\cos x,\sin x)$ in the orthonormal frame and $\xi$ is smooth, zero on $(-\infty,1]$, one on $[2,\infty)$ and between zero and one. Assume $\log N\asymp n$ and $L_0\ge e^{\gamma n}$ with $\gamma>6\varepsilon$. The cutoff removes only inputs close to the contracting line.
+
+\begin{lemma}\label{lem:tangent}
+For distinct maps $g,h$ in this group put $k=g^{-1}h$, $\beta=\beta(k)$ and $F_0(x)=gx-hx$ in angular lifts. Up to an additive $O_A(N^{-A})$ for any fixed $A$, the absolute value of
+\[
+ I(g,h)=\sum_j|\psi(j/N)|^2\int a_g a_h e^{2ijF_0(x)}\,dm(x)
+\]
+is at most $CN\sqrt{W_0/(\beta L_0)}$, and contributes only when
+\begin{equation}\label{eq:tangent}
+ \beta\le CW_0,\qquad \min_\pm|\tr k\mp2|\le CW_0^6/L_0 .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Write $s_0=R_0^{-2}$ and $U=s_0W_0^3/\sqrt{L_0}$. First restrict to
+\begin{equation}\label{eq:phase}
+ \dist(F_0,\pi\Z)\le W_0/N,\qquad |F_0'|\le 2U.
+\end{equation}
+Indeed $(gx)'=\det(g)/|gv_x|^2$. On the cutoff support,
+\[
+ |(F_0')^{(j)}|\ll_j s_0 W_0^{2j+2},\qquad
+ |(a_ga_h)^{(j)}|\ll_j W_0^{2j}.
+\]
+Split off the part multiplied by $\xi(|F_0'|/U)$. With $V=s_0W_0^4/U\ge W_0^2$, the $j$th derivatives of the new amplitude and of $1/F_0'$ on its support are $O_j(V^j)$ and $O_j(U^{-1}V^j)$ respectively. This follows by the chain rule since $|(F_0')^{(j)}|/U\ll_j V^j$ for $j\ge1$. Repeated integration by parts at frequency comparable with $N$ gains $(V/(NU))^b=W_0^{-2b}$ for any integer $b$. The phases after exponentiation are periodic. Choose $b$ large enough to sum over frequencies. On the rest sum first in $j$ and use \eqref{eq:kernel} for $|\psi|^2$. This proves the restriction up to the stated errors.
+
+In the moving frame $(v_x,v'_x)$ write $k=\left(\begin{smallmatrix}a&b\\c&d_0\end{smallmatrix}\right)$. At any point of \eqref{eq:phase} in the cutoff support,
+\[
+ |c|=|\det(v_x,kv_x)|=|gv_x|\,|hv_x|\,|\sin F_0|\le4W_0/L_0 .
+\]
+The equal signs of the determinants imply $\big||hv_x|^2/|gv_x|^2-1\big|\le8UR_0^2$. Since $hv_x=a gv_x+cgv'_x$ and $|gv'_x|/|gv_x|\le2W_0$, this gives $\big||a|-1\big|\ll W_0^3/\sqrt{L_0}$. Project $hv'_x=t hv_x+z$ orthogonally. Then $|t|\le2W_0$ and $|z|=1/|hv_x|\le W_0/R_0$. Applying $g^{-1}$ gives $|b|+|d_0|\ll W_0$. With $\sigma=\operatorname{sign}a$ the determinant now gives
+\[
+ \tr k-2\sigma=\frac{(a-\sigma)^2+bc}{a}.
+\]
+This proves \eqref{eq:tangent} for large $n$.
+
+Finally write $k=\lambda I+Z$ with $Z$ traceless. Then $\min_\pm|\lambda\mp1|\le\sqrt{|\det Z|}\le\|Z\|$ and $\|Z\|\ge\beta/2$. The function $\det(v_x,kv_x)$ is $u+v\cos 2x+t\sin 2x$ with $|u|+|v|+|t|\gg\beta$ by injectivity on traceless matrices. Its sublevel set at height $b_0$ has length $O(\sqrt{b_0/\beta})$. This follows from the preimage of an interval under cosine, including its extrema, or immediately when the constant dominates. Use $b_0=4W_0/L_0$ and the $O(N)$ kernel bound.
+\end{proof}
+
+\subsection{The cost of a band}
+Let $S f=\sum_g p_g\,g_*(a_g f m)$, identified with a density, for one such group. The masses may be complex, with $\sum|p_g|\le1$ and $\max|p_g|\le P$. Expanding the squared Hilbert--Schmidt norm of $P_NS$ in Fourier coordinates gives the pair sum with coefficients $p_g\overline{p_h}$, up to interchanging $g,h$. The diagonal is $O(NP)$. On a shell $a/2<\beta\le a$, Lemmas~\ref{lem:count} and \ref{lem:tangent} give, up to arbitrarily small exponential losses,
+\[
+ C P^2 DR_0^2a\left(1+\frac{CDW_0^6}{L_0}\right)
+ N\sqrt{\frac{W_0}{aL_0}}.
+\]
+Here $g^{-1}h=G^{-1}H$ up to sign because primitive determinants agree. Sum $\sqrt a$ over dyadic shells $a\le 2CW_0$. Provided $D\le e^{O(n)}$, for each $\zeta>0$ we obtain
+\begin{equation}\label{eq:HS}
+ \|P_NS\|_{2\to2}^2\ll_\zeta NP+
+ e^{\zeta n}P^2 W_0^7
+ \left(DR_0^3N^{1/2}+D^2R_0^5N^{-1/2}\right)+N^{-2}.
+\end{equation}
+This bound uses no independence of the coefficients. We can thus restrict the sum to products selected by the history of a word, provided we sum the absolute masses of all retained paths to each product.
+
+\section{Stopping at the scale of a product}\label{sec:stop}
+Read from the outside of the composition. For a prefix of length $n$ use its own $D_n,g_n$, and for a given band stop at the first $n$ such that
+\begin{equation}\label{eq:stop}
+ \tfrac45\log D_n+\log\|g_n\|^2+\xi_0 n\ge \log N,\qquad \xi_0=.0002.
+\end{equation}
+These quantities need not increase. The reason for stopping is that a product with a small primitive determinant needs a longer word to pass the diagonal estimate in \eqref{eq:HS}. At the same time there are fewer near tangencies to count.
+
+\subsection{The estimate for a stopped prefix}
+For a fixed arrangement of insertions of total log height at most $\eta n$, let $A_n$ be the operator for retained or discarded paths together, restricted only by first crossing at $n$. We first use the original probabilities $w$ on all ordinary letters. The proof works with any extra complex path multipliers of modulus at most one. The first-crossing condition is tested on the prefix alone.
+
+We have $n\le\lceil\log N/\xi_0\rceil$. The increase in the left side of \eqref{eq:stop} at one step is at most $C\log H(\text{step})+\xi_0$, by submultiplicativity of the normalized norm and the primitive determinant. Thus for the arrangements under consideration $\log N\asymp n$ and the overshoot is $O(1+\eta n)$. Use Lemma~\ref{lem:typ} and group by sign, $D=D_n$ and dyadic norm $R_0$. There are $e^{o(n)}$ groups, since $D$ divides $6^l\prod|\det C_i|$ of size $e^{O(n)}$. Define
+\[
+ d_0=n^{-1}\log D,\quad r=n^{-1}\log R_0^2,\quad
+ \tau=n^{-1}\log N,\quad h=\tfrac45d_0+.1858 .
+\]
+For retained words $r\le .185$, $P\le e^{-hn}$ and
+\[
+ \tau=\tfrac45d_0+r+\xi_0+O(\eta+n^{-1}).
+\]
+Choose $\varepsilon=10^{-5}$ in the spatial cutoff. Reduce $\eta$ so the last error is at most $.00005$ for large $n$. Then $\tau-r>6\varepsilon$, $\tau-h\le-.00055$, and
+\[
+ \max\left\{d_0+\tfrac32 r+\tfrac12\tau,\ 
+        2d_0+\tfrac52r-\tfrac12\tau\right\}
+ -2h+7\varepsilon<-.0013 .
+\]
+Indeed the first difference before adding $7\varepsilon$ is at most $-.2d_0-.0016+.000125$ and the second at most $-.0016-.000075$. Formula \eqref{eq:HS} gives exponential decay on $L^2$ for the retained cutoff operator after projection. Its $L^1$ norm is bounded by \eqref{eq:kernel}. Interpolation gives exponential decay on each fixed $L^p$, $1<p\le2$.
+
+The remaining prefix operator has $L^1$ norm $O(e^{-cn})$ by Lemma~\ref{lem:typ}, including \eqref{eq:ratio} applied at each input. Indeed a missing part of the cutoff requires $\|g\|/|gv_x|\ge W_0/\sqrt2$. The projection from $L^1$ to $L^p$ costs $O(N^{1-1/p})$ by \eqref{eq:kernel}. Choose $p>1$ sufficiently close to one. Adding the two estimates yields
+\begin{equation}\label{eq:stopped}
+ \|P_N A_n\|_{p\to p}\ll e^{-c_1 n},\qquad c_1>0 .
+\end{equation}
+All constants are uniform over the fixed arrangements. In particular no factor for the number of possible insertion matrices has yet been paid.
+
+
+\subsection{Summing over new letters}
+Work in the conjugated coordinates. At time $i$ expand the law exactly as $\mu^0+\zeta_i$, where $\mu^0$ places the masses $w_A$ on $AB$, $\sum_g\zeta_i(g)=0$ and $\|\zeta_i\|_\kappa\le\delta$. Even an original letter drawn from $\zeta_i$ is counted as an insertion. For each placement and choice of insertions the scalar coefficient is the product of their $\zeta_i$ entries. If $L$ is the sum of their log heights, the sum of absolute coefficients times $e^{\kappa L}$ over all arrangements through $n$ is at most $(1+\delta)^n$. This identity in the expansion avoids any need for independence after conditioning on the stopping event.
+
+For $L\le\eta n$, sum \eqref{eq:stopped} with these coefficients. For $L>\eta n$ and a crossing at $n$, $\log N\le C(n+L)$ implies $L\ge c_2(n+\log N)$ for some $c_2>0$. Use just the $L^1$ mass and the projection estimate. For fixed $n$ this part costs at most
+\[
+ C N^{1-1/p}(1+\delta)^n e^{-\kappa c_2(n+\log N)}
+\]
+as an $L^p$ operator. First take $p$ close enough to one for both estimates, then take $\delta$ small enough for both. Summing over crossing lengths in the first case uses $n\asymp\log N$ and in the second a geometric series. If $\mathcal A_n$ denotes the entire operator of first crossing at $n$, then
+\begin{equation}\label{eq:crosssum}
+ \sum_n\|P_N\mathcal A_n\|_{p\to p}\ll N^{-\gamma_1}
+\end{equation}
+for some $\gamma_1>0$. Decreasing $p$ towards one is always possible before fixing $\delta$, by the same interpolation argument.
+
+\subsection{When the word ends before the crossing}
+Let the initial density $f$ be $C^1$. A product pushes it to $F_g(x) f(g^{-1}x)$ with $F_g(x)=|g^{-1}v_x|^{-2}$. We have $\|F_g\|_\infty\le\|g\|^2$ and $|F_g'|\le2\|g\|^2F_g$, so the derivative of the new density has $L^1$ norm at most $3\|g\|^2\|f\|_{C^1}$. Dividing the band multiplier by $2ij$ at nonzero frequencies in \eqref{eq:kernel} yields the bound $C N^{-1/p}\|g\|^2\|f\|_{C^1}$.
+
+A word of length $j$ with no crossing satisfies $j<(\log N)/\xi_0$ and $\|g_j\|^2<N e^{-\xi_0 j}$. Choose a fixed small $b_0>0$. For $j\ge b_0\log N$ this already saves a power of $N$. For shorter words with $L\le b_0\log N$, $\log\|g_j\|^2\le C(j+L)$ gives $\|g_j\|^2\le N^{1/2}$ on decreasing $b_0$. For shorter words with $L>b_0\log N$ the discarded mass is bounded by $(1+\delta)^j N^{-\kappa b_0}$. Use the $L^1$ projection bound for this last part and the derivative bound in the first two cases. The total coefficient cost is at most $N^{\delta/\xi_0}$. Taking $1-1/p$ and then $\delta$ sufficiently small as above, all three give $O(N^{-\gamma_2})\|f\|_{C^1}$ for some $\gamma_2>0$.
+
+\subsection{From finite words to analytic densities}
+For clarity write $f_j=T_{\mu_1}\cdots T_{\mu_j}f$ in these coordinates. The $L^p$ operator norm of a single pushforward is at most $\|g\|^{2(1-1/p)}\ll H(g)^{2(1-1/p)}$. We also require $2(1-1/p)\le\kappa$, so the supremum $M_j$ of $\|f_i\|_p$ for $0\le i\le j$ over all allowed sequences is finite. The portion after a stopped prefix acts on $f$ without restriction. By \eqref{eq:crosssum} and the no-crossing estimate, for $\gamma=\min(\gamma_1,\gamma_2)$,
+\begin{equation}\label{eq:boot}
+ \|P_N f_i\|_p\ll N^{-\gamma}(M_j+\|f\|_{C^1}),\quad i\le j.
+\end{equation}
+
+For the low modes we cannot assume positivity for complex weights. In the $BA$ coordinates the last estimate of \S\ref{sec:code} on $\E_w|bAv|^{-1/2}$ and the area identity give strict one-step contraction in expected $d^\alpha$ for $0<\alpha\le 1/4$. Choose also $2\alpha\le\kappa$. Since $\Lip(g)\le\|g\|^2\ll H(g)^2$, the strict estimate persists with absolute complex weights on a smaller ball. Conjugating back costs a fixed constant for the entire product. Thus the test operator of any prefix contracts the H\"older seminorm of order $\alpha$ by at most $C\rho^j$, $\rho<1$. The innermost increment $T_{\mu_{j+1}}f-f$ has integral zero. Subtracting a constant from the propagated test gives
+\begin{equation}\label{eq:low}
+ |\widehat f_{j+1}(k)-\widehat f_j(k)|\ll (1+|k|)^\alpha\rho^j\|f\|_1 .
+\end{equation}
+Every fixed finite set of modes is therefore uniformly bounded.
+
+Take $\psi(t)=\phi(t)-\phi(2t)$ with $\phi$ smooth, equal to one for $|t|\le1$ and zero for $|t|\ge2$. The dyadic bands $N=2,4,\ldots$ with the low multiplier $\phi(k)$ partition unity. Sum \eqref{eq:boot} above a fixed cutoff so that the coefficient of $M_j$ is less than $1/2$. Bound the low part by \eqref{eq:low}. Absorbing gives $M_j\ll\|f\|_{C^1}$ independently of $j$. The reconstruction is valid in $L^p$ since the band series is absolutely convergent there and has the prescribed Fourier coefficients.
+
+For a band $v_N$, \eqref{eq:kernel} applied to a smooth enlarged cutoff gives $\|v_N'\|_p\ll N\|v_N\|_p$. Integrating $\|v_N(\cdot+t)-v_N\|_p\ll\min(1,N|t|)\|v_N\|_p$ in the fractional norm yields $\|v_N\|_{W^{s,p}}\ll N^s\|v_N\|_p$ for $0<s<1$. Choose $s<\min(1,\gamma)$. The successive differences have norm at most
+\[
+ C\|f\|_{C^1}\sum_{N=1,2,4,\ldots} N^s
+ \min\{N^{-\gamma},N^{1+\alpha}\rho^j\}.
+\]
+Bounding the minimum by the geometric interpolation with weight $0<t<(\gamma-s)/(1+\alpha+\gamma)$ on the second term gives $O(\rho^{tj})\|f\|_{C^1}$. Every finite band of every finite iterate is a continuous polynomial in the sequence of laws, by absolute summability. Uniform convergence first over bands and then over lengths gives holomorphy into $W^{s,p}$, locally on the affine complex space of sequences of mass one.
+
+For probabilities the H\"older contraction identifies the same weak limit from any initial law. Constant sequences give the unique stationary law. In the original coordinates start with the corresponding smooth conjugate of $m$. This proves the analytic and convergence assertions of Theorem~\ref{th:pert}. For equivalence, the six original weights stay positive on a small ball. The positivity set of a stationary density is forward invariant modulo null sets under $BR$. Conjugate this elliptic element to an irrational rotation. Forward invariance becomes invariance modulo null sets by preservation of length in the new coordinate. Ergodicity and positive measure give full measure. This completes Theorem~\ref{th:pert}.
+
+\subsection{A response formula with a norm-convergent series}
+Return to the original coordinates. Write $T=T_{\mu}$, $f_\mu m=\nu_\mu$ for a real constant probability law in the preceding neighborhood, and $T_v$ for the pushforward sum with signed coefficients $v$ of total mass zero.
+\begin{cor}\label{cor:series}
+In $W^{s,p}$, locally uniformly and with an exponentially small tail,
+\[
+ Df_\mu[v]=\sum_{j\ge0}T^j T_v f_\mu .
+\]
+For an exchange of mass from $A'$ to $A$, $T_v=(BA)_*-(BA')_*$.
+\end{cor}
+\begin{proof}
+Let $F$ be the analytic map of sequences in \eqref{eq:time}. Its approximation by the first $n$ positions has error $O(e^{-cn})$ on a complex ball. Cauchy's estimate on a smaller ball gives the same bound for the error in its derivative, in operator norm. In particular the derivative of $F$ on directions vanishing through position $n$ has that bound. For a direction supported just at $j+1$, splitting the product there gives $T^j T_v f_\mu$ as an identity of measures, hence of densities. Apply this to the first $n$ positions of the constant direction and estimate the rest as above.
+\end{proof}
+
+
+\section{Recovering the probabilities from the directions}\label{sec:inverse}
+Why should all five parameters be visible? In the angle used here the six markings act on $z=e^{2i\theta}$ by $z\mapsto\varrho^j z$ and $z\mapsto\varrho^j\bar z$ with $\varrho=e^{2\pi i/3}$ and $0\le j<3$. Write $m_k=\int z^k\,d\nu_w$. The two moments $m_1,m_2$ see the cyclic labels, and $\im m_3$ detects the difference between the two orientations.
+
+\begin{lemma}\label{lem:mom}
+If $\|w-u\|_1\le .05$ then
+\[
+ |\re m_1|<.116,\quad \im m_1<-.327,\quad
+ \re m_2<-.068,\quad |\im m_2|<.113,\quad \im m_3>.006 .
+\]
+In particular $\im(m_1m_2)>.009$.
+\end{lemma}
+\begin{proof}
+Start at an arbitrary point and average the five coordinate functions for four steps. The integer calculation in Appendix~\ref{sec:verify} gives at $u$, in the same order,
+\[
+ |\re m_1^{(4)}|<.074,\quad \im m_1^{(4)}<-.369,\quad
+ \re m_2^{(4)}<-.110,\quad |\im m_2^{(4)}|<.071,\quad \im m_3^{(4)}>.035.
+\]
+For each position take the oscillation, over the six choices of its letter, of the conditional uniform average. The sum of these four oscillations is below $1.06$ for each function and below $.53$ for the last one. In direction $h=w-u$ the linear term is bounded by half the corresponding sum times $\|h\|_1$, since $\sum h_A=0$. The remainder is at most $6\|h\|_1^2$ by differentiating the product twice on the segment of probability laws. Integrate the resulting bounds against a stationary starting law. Finally $.327\cdot.068-.116\cdot.113>.009$.
+\end{proof}
+
+For a real vector $h$, denote its entries on rotations and reflections by $h_j^+,h_j^-$. Put $U=\sum h_j^+$, $V=\sum h_j^-$, $u_1=\sum \varrho^j h_j^+$ and $v_1=\sum\varrho^j h_j^-$. If $r_k$ is the $k$th moment of $\sum h_A A_*\nu_w$, then
+\begin{equation}\label{eq:inverse}
+ r_0=U+V,\quad \im r_3=(U-V)\im m_3,\qquad
+ \binom{r_1}{\overline{r_2}}=
+ \begin{pmatrix}m_1&\overline{m_1}\\ \overline{m_2}&m_2\end{pmatrix}
+ \binom{u_1}{v_1}.
+\end{equation}
+The determinant has modulus $2|\im(m_1m_2)|>.018$. For $h=w$ use $r_k$ from $(B^{-1})_*\nu_w$ by \eqref{eq:stat}. Thus \eqref{eq:inverse} and the inverse three-point Fourier transform give an analytic inverse in measured moments.
+
+For $h=w-q$ the residual measure is $(B^{-1})_*(\nu_w-\nu_q)-\sum q_A A_*(\nu_w-\nu_q)$. Since $z^k$ is $2k$-Lipschitz in $d$ and $\Lip(B^{-1})\le\|b\|^2<9/4$, we have $|r_k|\le 2k(1+9/4)W_1$. As $r_0=0$,
+\[
+ |U|+|V|\le \tfrac{19.5}{.006}W_1,\qquad
+ \max(|u_1|,|v_1|)\le \tfrac{19.5}{.018}W_1 .
+\]
+Fourier inversion gives $\|h\|_1\le |U|+|V|+2(|u_1|+|v_1|)\le7600 W_1$. The inequality $W_1\le 2\LP$ follows by integrating the level-set inequalities for a $1$-Lipschitz test with range in $[0,1]$. Clearly $\LP\le\TV$. Theorem~\ref{th:pert} bounds the $L^1$ derivative on the compact convex hull of $F$ in $\cB$. Integration on segments proves \eqref{eq:sand} and Theorem~\ref{th:strong}.
+
+\subsection{Which extra maps are invisible?}
+At equal probabilities there is an exact answer for single extra steps. With $G$ any real projective map, adding probability $t$ at $G$ and rescaling all six probabilities by $1-t$ leaves $\nu_u$ unchanged for $0<t<1$ exactly when
+\[
+ G\in B K B^{-1}.
+\]
+Indeed $\sigma=(B^{-1})_*\nu_u$ is $K$-invariant and has third moment $\re m_3(\nu_u)\ne0$ by Appendix~\ref{sec:verify}. Its stabilizer is compact. Otherwise a sequence normalized by operator norm tends along a subsequence to rank one, making the atomless $\sigma$ a point mass. Averaging an inner product over the normalized stabilizer gives a $K$-invariant form, necessarily proportional to our equilateral form by the order-three rotation. Thus the stabilizer acts by rotations and reflections. The nonzero third moment allows only cube roots of unity as rotations of $z$. Since $J$ already acts by conjugation, the stabilizer is exactly $K$. Now apply \eqref{eq:stat}. When $G$ is rational, Corollary~\ref{cor:series} shows that even the first derivative vanishes exactly in this case, by applying $I-T_{\mu_u}$ to the series.
+
+\section{The derivative of the L\'evy--Prokhorov distance}\label{sec:lp}
+We take $\LP(\mu,\nu)$ to be the infimum of $\epsilon>0$ such that $\mu(F)\le\nu(F^\epsilon)+\epsilon$ and the reverse inequality hold for all closed $F$, with open $d$-neighborhoods. The first family implies the second by applying it to the complement of $F^\epsilon$. Unlike total variation, this metric permits both discarding mass and moving it across the boundary. On the circle these two costs give a particularly simple formula.
+
+\begin{theorem}\label{th:lp}
+Suppose $\nu=fm$, $f>0$ almost everywhere, and $\nu_t=\nu+t gm+o(t)$ in total variation as $t\downarrow0$, with $g\in L^1(m)$. Then
+\begin{equation}\label{eq:lp}
+ \lim_{t\downarrow0}\frac{\LP(\nu_t,\nu)}{t}
+ =\sup_E\frac{\left|\int_E g\,dm\right|}
+ {1+\pi^{-1}\sum_{x\in\partial E} f(x)} .
+\end{equation}
+Use finite unions of nondegenerate closed arcs with disjoint closures and endpoints which are Lebesgue points of $f$, using the precise values there.
+\end{theorem}
+\begin{proof}
+Write $P_f(E)=\pi^{-1}\sum_{\partial E}f$. For a fixed admissible set the additional mass of its $\epsilon$-neighborhood is $\epsilon P_f(E)+o(\epsilon)$, since the angular radius is $\arcsin\epsilon$. Test the defining inequality on $E$ and on the closure of its complement to obtain the lower bound. Here $\int g\,dm=0$.
+
+For the upper bound let $b$ exceed the supremum $M$. If the claimed bound fails along a sequence, take $\epsilon=bt$ and a closed violating set $F=F_t$. Write $D=F^\epsilon\setminus F$. Then
+\[
+ \int_F g\,dm>b+\nu(D)/t-o(1).
+\]
+Thus $\nu(D)=O(t)$, and $\int_D|g|\,dm=o(1)$ since $|g|m\ll\nu$. Write $F_r$ for the closed angular $r$-neighborhood. For almost every $0<r<\arcsin\epsilon$ it consists of finitely many arcs with Lebesgue endpoints, or is the whole circle. In fact only complementary gaps of length greater than $2r$ survive. Integrating from the two ends of each gap and summing gives
+\[
+ \nu(D)=\int_0^{\arcsin\epsilon} P_f(F_r)\,dr .
+\]
+With perimeter zero for the whole circle, some such $r$ has $P_f(F_r)\le\nu(D)/\arcsin\epsilon$. Hence
+\[
+ \int_F g\,dm\le M\left(1+\frac{\nu(D)}{\arcsin\epsilon}\right)+o(1),
+\]
+contradicting the preceding strict inequality since $M<b$.
+\end{proof}
+
+For $w\in\cB$ and $\sum v_A=0$ take $f=f_{\mu_w}$ and $g=Df_{\mu_w}[\sum v_A\delta_{BA}]$. Formula \eqref{eq:lp} gives a norm of $v$, positive for $v\ne0$ by \eqref{eq:sand}. The expansion is uniform over the unit sphere of directions by compactness, since the quotients are equi-Lipschitz in $v$ by the total variation bound. Thus transferring $t$ between two markings changes the law by a positive constant times $|t|+o(|t|)$ in $\LP$. The corresponding coefficient for $\TV$ is $\|g\|_1/2$, and for $W_1$ it is the dual Lipschitz norm of $gm$.
+
+\section{The logarithmic moment}\label{sec:log}
+The power of the height is useful for Sobolev regularity. For absolute continuity we can go further. Set $\|\zeta\|_{\log}=\sum_g |\zeta(g)|\log H(g)$.
+\begin{theorem}
+For each $w\in\cB$, all probabilities $\mu$ in a sufficiently small $\|\cdot\|_{\log}$-neighborhood of $\mu_w$ have a unique stationary law equivalent to length. Moreover
+\[
+\TV(\nu_\mu,\nu_w)\le C_w\|\mu-\mu_w\|_{\log}.
+\]
+\end{theorem}
+\begin{proof}
+Write $\mu=(1-r)\mu_w+r\sigma$, taking $r$ minimal. Since every old weight is positive and $H\ge2$, both $r$ and $r\sum_g\sigma(g)\log H(g)$ are $O_w(\|\mu-\mu_w\|_{\log})$. Conjugate as before, changing constants only. Independently mark slots as insertions of law $\sigma$ with probability $r$, leaving the remaining letters independent with the old law. Condition on the positions and values of all insertions. Set $X_i=\log H(g_i)$ at inserted slots and $X_i=0$ otherwise.
+
+Call a schedule good if $\sum_{i\le n}X_i\le\beta n$ for every $n$, where $\beta>0$ is a small constant to be chosen. The probability of failure is at most $\E X_1/\beta$. Indeed, mark all starting indices in $[1,M]$ admitting an average larger than $\beta$ over a forward interval of length at most $N$. Starting at the leftmost uncovered mark choose one witnessing interval and repeat. These disjoint intervals cover all marks, so $\beta$ times the number marked is bounded by $\sum_{i\le M+N}X_i$. Take expectations, then $M\to\infty$ and $N\to\infty$.
+
+For a good schedule let $f_{k,j}$ be the conditional density obtained by applying slots $k+1,\ldots,j$ to $m$, where $0\le k\le j$. For $\log N\ge L(1+\beta k)$ one has
+\[
+ \|P_N f_{k,j}\|_p\le C N^{-\gamma}
+ \max_{k\le h\le\min(j,k+c\log N)}\|f_{h,j}\|_p,\qquad c=2/\xi_0,
+\]
+with $\gamma>0$ fixed. In fact every prefix of length $n\le c\log N$ starting after $k$ has insertion cost at most $\beta(k+n)\le(L^{-1}+c\beta)\log N$. A crossing requires $\log N\le C(n+\sum X_i)$ with the sum over this prefix. Taking $L$ large and then $\beta$ small forces $n\gg\log N$ at any crossing, with insertion cost below $\eta n$. Apply \eqref{eq:stopped} and the no-crossing estimate above. Choose $L^{-1}+c\beta\le b_0$ as well to exclude short prefixes of excessive height. There are no schedule coefficients left to sum.
+
+Fix $0<a<\gamma/(2c)$ and put $M_j=\max_{0\le k\le j}e^{-ak}\|f_{k,j}\|_p$. After weighting, the bands above the threshold cost at most $C N^{-\gamma/2}M_j$ each. Enlarge $L$ so they sum to at most $M_j/2$. The remaining bands cost at most
+$C\exp((1-1/p)L(1+\beta k)-ak)$ by their $L^1$ input mass. Reduce $\beta$ so this is bounded. Absorption yields $M_j\ll1$, hence $\|P_N f_{0,j}\|_p\ll N^{-\gamma/2}$ uniformly on good schedules.
+
+If the first insertion is in slot $i\le j$, the first $i-1$ outer letters agree with the original walk. Coupling from arbitrary inner laws gives a bound $C(1+|k|)^\alpha\rho^{i-1}$ on the difference of Fourier mode $k$ from the original stationary law in these coordinates, by the argument for \eqref{eq:low}. The old stationary law satisfies the same high band estimate by the all-ordinary schedule and weak convergence. Interpolation with the high band estimate and summation as before give total variation distance at most $C\lambda^{i-1}$, $\lambda<1$. Use $C\lambda^j$ if no insertion has occurred.
+
+Averaging over schedules gives distance at most $\E X_1/\beta+Cr/(1-\lambda)+C\lambda^j$. A countable mixture of continuous steps is Feller by uniform convergence. Pass to a weak Cesàro limit by convexity and weak lower semicontinuity of total variation and undo the conjugation. Uniqueness follows as in \S\ref{sec:global}, since every original letter still occurs. At distance less than one from $\nu_w$ the new stationary measure has a nonzero absolutely continuous part. That part is stationary, since a countable mixture of singular measures is singular and each step preserves the two types. Uniqueness gives absolute continuity, and the irrational rotation gives equivalence as before.
+\end{proof}
+
+\begin{cor}[Continuity throughout the logarithmic neighborhood]\label{cor:log}
+After shrinking this neighborhood, $\mu\mapsto\nu_\mu$ is continuous from $\|\cdot\|_{\log}$ to output total variation at every point of it.
+\end{cor}
+\begin{proof}
+For a convergent sequence of laws, the insertion variables above have uniformly integrable tails. Indeed at sufficiently large heights their expectations on those tails are just the log-weighted tails of the laws, up to the fixed conjugation. Shrink the ball so $\E X_1<\beta/4$. For every $\epsilon>0$ we can choose $A$ uniformly along the sequence so that
+\[
+ \sum_{i\le n}X_i\le A+\beta n\quad\text{for all }n
+\]
+with probability at least $1-\epsilon$. Truncate at a fixed large level, using the preceding maximal bound with threshold $\beta/2$ on the tail. For the bounded part apply Hoeffding's inequality and sum the geometric tail over all sufficiently large $n$. A fixed $A$ covers the remaining lengths.
+
+In the preceding proof replace $1+\beta k$ in the band threshold by $1+A+\beta k$. The same absorption gives $M_j\ll e^{C A}$, hence uniform summable high bands at the root for each fixed $A$. The restrictions to the good event, averaged over schedules and then over iteration lengths, are consequently precompact in $L^1$ by finite Fourier approximation. The remaining subprobability has mass $\le\epsilon$. This makes the full family of Cesàro averages totally bounded in total variation, since $\epsilon$ is arbitrary. Their weak limits belong to the same compact closure. Finally $\mu_n\to\mu$ in driving total variation implies that each weak subsequential limit of stationary laws is stationary at $\mu$. Uniqueness identifies all the limits, so the convergence is in total variation.
+\end{proof}
+
+\subsection{Sharpness of the logarithmic order}\label{sec:boundary}
+The preceding result has a converse in the scale of weights depending only on height. Even starting at $u$, one cannot replace $\log H$ by \emph{any} positive function $\Phi(H)=o(\log H)$ and retain continuity into total variation or a neighborhood of absolute continuity.
+
+To see this, give equal probabilities to $B^m A$, $A\in K$, obtaining a law $\sigma_m$ (in this paragraph $m$ is an integer). The eigenvalues of $b$ have moduli $e^{\pm a}$ with $a=\frac12\log(3/2)$. In each rotational triple the directions $Av$ are equally spaced. At least two are a fixed angular distance from the repelling line. For these $|b^mAv|\ge c e^{am}$, by projection onto the expanding eigendirection along the repelling one. The third always has $|b^mAv|\ge c e^{-am}$. The mean log stretch under $\sigma_m$ is thus at least $am/3-O(1)$ at every input.
+
+Take $\mu_m=(1-C/m)\mu_u+(C/m)\sigma_m$ for a fixed sufficiently large $C$ and $m>C$. The stationary law is unique, and for large $m$ its mean stretch exceeds $\frac12\log12$ by the preceding bound. Its driving entropy is at most $\log12$. Lemma~\ref{lem:sing} gives a singular stationary law, at total variation distance one from $\nu_u$. The new heights tend to infinity with $\log H=O(m)$, since the entries grow at most exponentially and the projective norms diverge. Thus $\sum_g\Phi(H(g))|\mu_m(g)-\mu_u(g)|\to0$. The weights paid for large rational steps are essential in this unrestricted alphabet.
+
+
+
+A logarithmic moment cannot guarantee any $L^p$ improvement over $L^1$. Give $x\mapsto 2^{-n^2}x$ mass $r_n=\epsilon 2^{-n}/n^2$ for each $n\ge1$, assigning the remaining mass to the old walk. The logarithmic cost is $O(\epsilon)$. The new stationary law $\nu$ is equivalent to length for small $\epsilon$, yet
+\[
+ \nu([-2^{-n^2},2^{-n^2}])\ge r_n\nu([-1,1]).
+\]
+This contradicts H\"older's inequality for every putative density in $L^p$, $p>1$.
+
+\paragraph{A matching estimate within the absolutely continuous regime.}
+Let $R$ increase through positive integers and add $x\mapsto x/R$ with probability $t$, rescaling the old probabilities by $1-t$. For $t\to0$ the stationary law $\nu_{R,t}$ converges weakly to $\nu_w$ by uniqueness at $w$ and convergence in driving total variation. Thus $\nu_{R,t}([-M,M])>1/2$ for some fixed $M$. If the outermost insertion occurs in the first $m=\lfloor c\log R\rfloor$ positions, with input in $[-M,M]$, the output lies in a union of old images of $[-M/R,M/R]$ with lengths of words less than $m$. Stationarity gives this union probability at least $(1-(1-t)^m)/2$. Its angular length is $O((6L)^m/R)=O(R^{-1/2})$ for small $c>0$, where $L$ bounds the old Lipschitz constants. The old $L^p$ density gives the union mass $O(R^{-c'})$ for some $c'>0$. Taking $t=(\log R)^{-2}$ therefore gives
+$\TV(\nu_{R,t},\nu_w)\asymp t\log R$.
+Taking $t=a/\log R$ with any sufficiently small fixed $a>0$ shows that no weight $o(\log H)$ gives continuity in output total variation, even along walks whose stationary laws are all equivalent to length.
+
+\subsection{If the six matrices themselves move}
+For a different comparison, allow arbitrary real projective steps $\widetilde g_A$ with $\sup_{A,x}d(\widetilde g_Ax,g_Ax)\le b_1$, and new weights $q$. For $w\in\cB$, with $\alpha=1/4$ the unperturbed steps contract the expected cost $d^\alpha$ by a factor $\rho<1$ in the original coordinates. This follows directly from \S\ref{sec:code} by Cauchy--Schwarz. Couple the labels maximally and compare the new step to the old one on the same input. For any new stationary law $\widetilde\nu$ the minimum coupling cost $W_{d^\alpha}$ satisfies
+\[
+ W_{d^\alpha}(\widetilde\nu,\nu_w)\le
+ \frac{b_1^\alpha+\frac12\|w-q\|_1}{1-\rho}.
+\]
+Indeed the old step on both inputs costs at most $\rho$ times the original minimum, and the displayed numerator bounds the extra cost. In particular $W_1\le W_{d^\alpha}$ and $\LP\le W_{d^\alpha}^{1/(1+\alpha)}$ by Markov's inequality. This weak estimate permits irrational changes. Our proof of absolute continuity uses rational arithmetic.
+
+
+\section{The exact threshold for time-dependent laws}\label{sec:time}
+One logarithmic moment controls a fixed perturbation. A different law at each time can concentrate its entire allowance on a different scale. We give a criterion for precisely when this can create a singular limit.
+Let $\Phi:[0,\infty)\to[1,\infty)$ be nondecreasing, and consider sequences of probability laws. Fix $w\in\cB$. Put
+\[
+ \epsilon=\sup_i\sum_g\Phi(\log H(g))|\mu_i(g)-\mu_w(g)|.
+\]
+\begin{theorem}\label{th:time}
+If $\sum_{n\ge1}1/\Phi(n)<\infty$, then for sufficiently small $\epsilon$ the products in \eqref{eq:time} converge in total variation to a law equivalent to length. The limit is continuous from this weighted supremum norm to output total variation and lies within $O_w(\epsilon)$ of $\nu_w$ in total variation, with constants depending also on $\Phi$. If the sum diverges, there are sequences with arbitrarily small $\epsilon$ whose weak limit exists and is singular.
+\end{theorem}
+For example, a uniform bound with weight $(1+\log H)^{1+\delta}$ suffices for every $\delta>0$, whereas a uniform bound with weight $1+\log H$ allows a singular limit. For this comparison the bound on the perturbation is taken sufficiently small.
+\begin{proof}
+\emph{Convergence of the series.} Apply the insertion representation separately at each slot. Before conjugation the insertion law times its insertion probability differs from the signed perturbation only by a multiple of the old law of size $O(\epsilon)$. After conjugation the independent insertion costs $X_i$ thus satisfy $\E[\one_{X_i>0}\Psi(X_i)]\ll\epsilon$, with $\Psi(x)=\Phi(\max(0,x-C))$ for a fixed $C$, since conjugation changes log height by a bounded amount. In particular $\E X_i\le\beta/4$ for small $\epsilon$, as $\Psi(x)\gtrsim x$ by monotonicity and summability.
+
+Write $S_n=\sum_{i\le n}X_i$. For dyadic $K$,
+\[
+ \PP\{S_n>\beta n\text{ for some }K\le n<2K\}
+ \ll_\beta \epsilon\left(\frac{K}{\Psi(K)}+\frac1K\sup_{x\le K}\frac{x^2}{\Psi(x)}\right).
+\]
+Indeed bound $S_n$ by $S_{2K}$, remove variables larger than $K$ by a union bound, and use Chebyshev on the truncated sum with mean at most $\beta K/2$. The terms in parentheses sum over dyadic $K$. For the second, bound the supremum by $1+\sum_{J\le K}4 J^2/\Psi(J)$ over dyadic $J$, then sum first in $K$. Thus the chance of any violation at $n\ge M$ is bounded by $C\epsilon r(M)$ with $r(M)\to0$.
+
+Take $M=\max(1,\lfloor b j\rfloor)$ with $0<b<1$ small. Outside this exceptional set, $S_n\le\beta M+\beta n$ for all $n$ and $S_j\le\beta j$. The weighted argument in Corollary~\ref{cor:log} thus bounds the conditional root bands by $C e^{C\beta M} N^{-\gamma/2}$, also for smooth initial densities of bounded $C^1$ norm using the derivative estimate for words ending before the crossing. The first $j$ slots contract the expected H\"older distance at an exponential rate. Indeed each uninterrupted string of $l$ ordinary letters contracts by $C\rho^l$ by \eqref{eq:low} and its proof. There are at most $1+S_j/\log2$ strings and all inserted Lipschitz factors together cost $e^{O(S_j)}$. Reduce $\beta$ if necessary.
+
+For any $j'\ge j$, couple the two products using these common outer slots. Their conditional density difference in band $N$ has $L^1$ norm bounded by
+\[
+ C\min\{e^{C\beta b j} N^{-\gamma/2},N^{1+\alpha}e^{-c j}\}.
+\]
+Sum by geometric interpolation as before, choosing $b$ small after the interpolation parameter. Averaging gives a total variation Cauchy bound $O(e^{-c'j}+\epsilon r(M))$. Thus the limit is absolutely continuous, and continuity follows from uniform convergence and continuity of each finite product. Finally take $M=1$ in the probability bound and repeat the first-insertion comparison with $\nu_w$, noting that each slot has insertion probability $O(\epsilon)$. This proves the asserted linear bound.
+
+The limit is even equivalent to length. Write $\nu^{(j)}$ for the corresponding limit with the first $j$ slots omitted. Shrink $\epsilon$ so every such law is within $1/2$ of $\nu_w$ in total variation. If $\nu^{(0)}(F)=0$, all ordinary words $G$ of length $j$ satisfy $\nu^{(j)}(G^{-1}F)=0$ since each has positive probability. The union of the latter preimages therefore has $\nu_w$-mass at most $1/2$. On the other hand, the ordinary test operator $P$ has $P^j\one_F\to\nu_w(F)$ in $L^1(\nu_w)$, by contraction on H\"older functions, their density in $L^1$, and stationarity. If $\nu_w(F)>0$ the positivity sets of these functions would have $\nu_w$-mass tending to one, a contradiction.
+
+\emph{Divergence of the series.} Work in the original coordinates. For a large integer $D$ and integer $C>D+2$, put $p_n=a/\Phi(Cn)$ with $0<a<1/4$ arbitrarily small. The sum of the $p_n$ diverges by monotonicity. Take disjoint blocks $[N_i,M_i]$ with $N_{i+1}>M_i^3$ and $1\le\sum_{n=N_i}^{M_i}p_n\le2$. Outside the blocks use the old law. In each block replace the old step in slot $n$ with probability $p_n$ by
+\[
+ x\longmapsto 2^{-D n}A x,\qquad A\in\{I,S,SJ\}
+\]
+uniformly. The log heights are at most $Cn$, so $\epsilon=O(a)$.
+
+For any pair of inputs, one of these markings sends both to $[-3,3]$, since their three poles are distinct with disjoint preimages of the complement of this interval. The excluded inputs are respectively $|x|>3$, $|x|<1/3$ and $|1-x|<1/3$, with infinity excluded for the first map. Read the word from the inside out. Conditional on both inputs, the probability is bounded below uniformly that the block contains exactly one insertion and this sends both current points into $I_n=[-3\cdot 2^{-Dn},3\cdot 2^{-Dn}]$. Indeed the single-insertion probability is at least $e^{-4}$ by the bounds on the $p_n$, and conditionally on its location and all ordinary letters the successful marking has chance at least $1/3$.
+
+For this event the outer $n-1$ maps have combined log Lipschitz constant at most $n\log L+O(D\sum_{h<i}M_h^2)=n\log L+o(n)$, where $L$ bounds the old Lipschitz constants. There are at most $9^n$ possible prefixes of this kind. For large fixed $D$ the union $E_i$ over $N_i\le n\le M_i$ of all corresponding images of $I_n$ is closed and has length $O(e^{-N_i})$. On a success the two outputs are in the same image of diameter $O(e^{-N_i})$.
+
+By successive conditioning the chance of no success in complete blocks $i$ through $j$ is at most $(1-e^{-4}/3)^{j-i+1}$. The diameter in $W_1$ of all output laws therefore tends to zero, by coupling arbitrary starting inputs with the same letters. Indeed, first take $i$ large, then let the number of completed blocks after $i$ grow. The compact images of the entire probability space under successive prefixes are nested, proving convergence. The limit gives $\bigcup_{h=i}^j E_h$ mass at least $1-(1-e^{-4}/3)^{j-i+1}$ by weak convergence on closed sets. Hence it gives full mass to the null set $\limsup E_i$.
+\end{proof}
+
+\section{Rates on the boundary of the simplex}\label{sec:extra}
+At the boundary the rate can depend on the type of the limiting map. At a rotation one can expand the law to every order in weak metrics, even though a spectral gap disappears in the limit. We first give the rates at the real fixed points.
+
+\begin{prop}
+Suppose $\nu_p=\delta_a$, and write $q=(1-t)p+t r$, $c=\sum_{G:Ga\ne a}r_G$. Let $\rho$ be the common absolute derivative at $a$ of the steps in the support of $p$. If $c>0$, then
+\[
+ W_1(\nu_q,\delta_a)\asymp t,\qquad
+ \LP(\nu_q,\delta_a)\sim \frac{ct\log(1/t)}{|\log\rho|}.
+\]
+If $c=0$, then $\nu_q=\delta_a$ for small $t$.
+\end{prop}
+\begin{proof}
+Draw a step from $r$ with probability $t$ and from $p$ otherwise. Stationarity gives the following exact sample from $\nu_q$. Start with $Y\sim\nu_q$, apply a step $G$ of law $r$, then a product $F_N$ of $N$ steps of law $p$, with all these draws independent and $\PP(N=n)=t(1-t)^n$, $n\ge0$.
+
+First let $p$ be a single step $A$ with repeller $b$. Choose small fixed neighborhoods of $a,b$ whose images under any step not fixing $b$ stay away from $b$, using the eigenpoint checks above. A run $A^n x$ spends a bounded number of iterates outside these neighborhoods, uniformly in $x$, as is clear in a coordinate where $A$ multiplies by $\pm\rho$. Thus $\nu_q$ gives the complement mass $O(t)$. For $B$ or $BJ$ the other affine map also fixes $b=\infty$. In this case take $U_b=X\setminus[-M,M]$ with $M$ large and denote the other neighborhood by $U_a$. Both affine maps preserve $[-M,M]$, and each nonaffine map takes $U_a\cup U_b$ into that interval. Thus, if $s$ is the total nonaffine probability, stationarity gives
+\[
+ \nu_q(U_b)\le (1-s)\nu_q(U_b)+s\nu_q((U_a\cup U_b)^c).
+\]
+This gives $\nu_q(U_b)=O(t)$ if $s>0$, and for $s=0$ the chosen law is supported on $[0,2]$. Hence the other affine map takes $Y$ away from $b$ with probability $1-O(t)$ as well. When $r_A=0$, it follows that $GY$ stays a fixed distance away from $b$ except with probability $O(t)$. Unless $q=p$ we may impose $r_A=0$ by conditioning and replacing $t$ by $t(1-r_A)$, which gives the same claimed formula. Off that exceptional event $d(F_NGY,a)\le C\rho^N$, giving the $W_1$ upper bound.
+
+The other possibility is that $p$ gives positive weight to both $B,BRJ$. Here $a=2$, $\rho=2/3$, $2\lambda(p)=|\log\rho|$. The centered block argument of Lemma~\ref{lem:sing} and the area identity show that for each small $\eta>0$,
+\[
+ d(F_n x,a)\le e^{-(|\log\rho|-\eta)n}
+ \quad\text{except with probability } O_\eta(e^{-c_\eta n})
+\]
+uniformly in $x$. Averaging at $n=N$ gives the $W_1$ upper bound, since the total exceptional probability is $O_\eta(t)$.
+
+In both cases, put $L=\log(1/t)/|\log\rho|$. For fixed $b'>0$ consider the probability of $d(F_NGY,a)>b'tL$. Runs longer than $(1+\epsilon)L$ cost $O_\epsilon(t)$ by the preceding bounds, choosing $\eta$ sufficiently small. Among shorter runs, moving steps $Ga\ne a$ cost at most $(1+\epsilon)ctL+O(t)$. When $p$ has two steps and $Ga=a$, $G$ is one of those two. For this case use the preceding exponential bound with $n$ in place of $N$, retaining the distance factor $d(GY,a)$ from the area identity. The expected distance is $O(t)$ before the run. Thus the contribution is $O(t)$ by Markov's inequality and summation of the geometric probabilities. For a single step $A$ the same argument holds on the good event above, where $d(A^nGY,a)\le C\rho^n d(GY,a)$.
+
+Conversely, if $Ga\ne a$, with probability tending to one $GY$ stays a fixed distance from $a$. In a coordinate sending $a$ to infinity all steps of $p$ are affine with slopes of modulus $1/\rho$. Thus for such starts $d(F_n GY,a)\ge c'\rho^n$, which exceeds $b'tL$ for $n\le(1-\epsilon)L$ and small $t$. The lower bound is therefore $(1-\epsilon)ctL(1+o(1))$. Letting $\epsilon\downarrow0$ and testing $b'$ on both sides of $c$ proves the formula for $\LP$ by coupling to a point mass. The run $N=0$ gives the matching $W_1$ lower bound. If $c=0$ every step fixes $a$ attractively.
+\end{proof}
+
+\subsection{Linear response at an irrational rotation}
+\begin{prop}
+At either elliptic vertex the stationary measure admits an expansion to every finite order in the dual of a fixed H\"older space $C^a$, $a>0$. All coefficients are smooth densities. In a neighborhood of each such vertex the parameter map is bi-Lipschitz in $W_1$.
+\end{prop}
+\begin{proof}
+Let $A$ denote the elliptic step. Conjugate its center to zero in the disk, with normalized angular measure $m_0$. The boundary rotation multiplier $\zeta$ is algebraic and is not a root of unity. By the linear forms theorem of Baker and W\"ustholz \cite{BW}, applied to $k\log\zeta-2l\log(-1)$ with $l$ the nearest period index, $|1-\zeta^k|\ge c|k|^{-D}$ for $k\ne0$. Fourier division therefore defines $(I-A_*)^{-1}$ on smooth signed densities of integral zero.
+
+Write $P_q=\sum q_G G_*=A_*+L_q$ for probabilities $q$ close to $e_A$ and $t=1-q_A$. Define
+\[
+ h_0=m_0,\qquad h_j=(I-A_*)^{-1} L_q h_{j-1},\qquad H_M=\sum_{j=0}^M h_j .
+\]
+Each $h_j$ is a homogeneous polynomial of degree $j$ in the other five probabilities, with smooth density coefficients. For fixed $M$ and small $t$ the law $H_M$ is positive and $(I-P_q)H_M=-L_q h_M$.
+
+The images $\beta_G=G(0)$ in this disk are all different, including $\beta_A=0$. Indeed, the original center of $A$ lies on none of the marking reflection axes $\re z=1/2$, $|z|=1$, $|z-1|=1$, and is not the rotation center. Its six marked images are distinct, and applying $B$ preserves distinctness. Here a reversing step acts on the upper half-plane by the fractional linear formula on the conjugate input. In particular every other letter is nonorthogonal in the new coordinates. For unit vectors in the corresponding Euclidean metric and $s=\|G\|>1$, the angular mean of $\log |Gv|$ is $\log((s+s^{-1})/2)>0$, by factoring out the larger complex-linear coefficient in singular coordinates and integrating the logarithm.
+
+Fix $n$ so large that $\sum_{j<n}\log |GA^j v|$ is bounded below by a positive constant uniformly in unit $v$ and all $G\ne A$, by unique ergodicity of the rotation. For a random block $F_n$ the events with exactly one nonrotation therefore give
+\[
+ \E \log |F_nv|\ge ct(1-t)^{n-1}-O(t^2)\ge c't .
+\]
+The error covers two or more exceptional steps. The bounded exponent $Y=-\log |F_nv|-\log |F_nw|$ vanishes on pure rotation blocks. Thus $\E Y^2=O(t)$, and $\E e^{aY}\le1-c''t$ for a fixed small $a>0$. Summing block powers as in \eqref{eq:weak} gives
+\[
+ \|\tau\|_*\le (C/t)\|(I-P_q)\tau\|_*,\qquad
+ \|\tau\|_*=\sup_{[f]_{C^a}\le1}|\tau(f)|
+\]
+on signed measures of total mass zero, where the bracket denotes the H\"older seminorm in the new angular metric.
+
+It follows that $R_q=\nu_q-H_M(q)$ satisfies $\|R_q\|_*\le C_M t^M$. Taking $M$ one larger than the desired degree gives the expansion. For another parameter $p$ with $1-p_A\le t$,
+\[
+ (I-P_q)(R_q-R_p)=(P_q-P_p)R_p + L_q h_M(q)-L_p h_M(p).
+\]
+The right side has norm $O_M(t^M\|p-q\|_1)$ by homogeneity and boundedness of the six pushforwards. Thus the remainder difference is $O_M(t^{M-1}\|p-q\|_1)$.
+
+Finally, $\int z^k\,dG_*m_0=\beta_G^k$ for $k\ge1$ by the mean value property, also for reversing maps. The first five such moments of $L_qm_0$ give a Vandermonde system on the five distinct nonzero $\beta_G$. Hence $h_1$ is injective as a linear map of the five parameters. Its norm in the dual of the Lipschitz seminorm is therefore comparable to the parameter norm. With $M=2$ both the quadratic term and the remainder have differences $O(t\|p-q\|_1)$ in that dual norm. This proves the two bounds in $W_1$, since the coordinate change is bi-Lipschitz.
+\end{proof}
+
+The expansion also computes the first variation in $\LP$ from the elliptic vertex. Indeed $\LP(\nu_q,H_4)\le\sqrt{W_1(\nu_q,H_4)}=O(t^2)$ and removing degrees two through four costs $O(t^2)$ in total variation. Theorem~\ref{th:lp} now applies to $h_0+h_1$ in the original coordinates. This conclusion requires no density assumption on the perturbed laws.
+
+\subsection{An estimate at every probability vector}
+\begin{cor}\label{cor:all}
+For every fixed $p\in\Delta$, as $\delta=\|q-p\|_1\to0$ the canonical laws satisfy
+\[
+ W_1(\nu_q,\nu_p)=O_p(\delta),\qquad
+ \LP(\nu_q,\nu_p)=O_p(\delta\log(1/\delta)).
+\]
+If no new letter is introduced and $p$ has a unique atomless stationary law with positive mean stretch, the second bound improves to $O_p(\delta\sqrt{\log(1/\delta)})$.
+\end{cor}
+\begin{proof}
+At a unique stationary law with positive mean stretch, use \eqref{eq:weak} at $p$. For a 1-Lipschitz test the oscillation after $j$ old steps is at most $C\rho^j$. Telescoping the two stationary equations therefore gives $W_1\le C\delta/(1-\rho)$. Couple entire $n$-words maximally, independently of two stationary starts. A mismatch costs at most $n\delta/2$ in probability. On a match, the probability of distance greater than $\delta$ is bounded by the unconditional old-word bound $C\rho^n\delta^{-a}$. Choose $n$ of order $\log(1/\delta)$ large enough to make this at most $\delta$. If $\supp q\subset\supp p$, Pinsker's inequality on whole words bounds the mismatch by $\sqrt{n D(q\Vert p)/2}=O_p(\delta\sqrt n)$, since $D(q\Vert p)\le\sum_{p_i>0}(q_i-p_i)^2/p_i$.
+
+The positivity proof of \S\ref{sec:global} applies to all unique atomless cases except the two elliptic vertices. Indeed a common invariant probability is impossible for a real attracting step, and the two rotations have distinct centers, hence distinct invariant laws. For the latter assertion, in the disk their measures are the harmonic measures at the two centers, distinguished by their first moments. The elliptic estimates just proved give both bounds at these vertices, uniformly in the incoming direction. At a real attracting vertex the proof above gives uniform upper bounds by taking $r_A=0$ and using $c\le1$. The common-attractor open edge has positive stretch and a unique stationary law.
+
+It remains to treat $p$ inside the affine edge $E=\{B,BJ\}$. Write $\epsilon=q(E^c)$ and $r=q|_E/(1-\epsilon)$. Along $E$ the two affine maps contract $[0,2]$ by $\rho=2/3$, so the same coupling bounds hold for $\nu_r,\nu_p$ with the Euclidean metric, equivalent there to $d$. If $\epsilon>0$, expand the renewal formula twice. The law $\nu_q$ is that of
+\[
+ G_N L G'_M L'Y,
+\]
+where $N,M$ are independent geometric run lengths of parameter $\epsilon$ starting at zero, $G,G'$ are independent runs with weights $r$, $L,L'$ are independent outside steps and $Y$ is stationary, all choices independent.
+
+For each fixed $C$, all finite $y$, all starting lines $x$ and all $n,m\ge0$,
+\[
+ \PP\{|G'_m x-y|\le C\rho^{n/2}\}\ll_C \gamma^{\min(m,n)}
+ \qquad(\gamma<1).
+\]
+To see this for $x=0$, reveal successive outer blocks of four. The intervals $B^4[0,2]$ and $(BJ)^4[0,2]$ have a positive gap. After $j$ such blocks this gap is multiplied by $\rho^{4j}$. While it exceeds $2C\rho^{n/2}$, at least one of the two next blocks is forbidden. Each has probability bounded below near $p$, and there are at least $c\min(m,n)-O_C(1)$ tests. For finite $x$ use $G'_m x=G'_m0\pm\rho^m x$ and take a union over the signs. Infinity cannot enter the test interval.
+
+The poles of $L$ are $0$ or $1$. Thus $|L G'_M L'Y|\ll\rho^{-N/2}$ except with probability $O(\E\gamma^{\min(M,N)})=O(\epsilon)$. Couple the last $G_N$ with an independent stationary edge start. The distance is $O(\rho^{N/2})$ off this event, so its mean is $O(\epsilon)$. Discarding the runs $N\le C'\log(1/\epsilon)$ gives the asserted $\LP$ bound as well. The triangle inequality finishes the proof.
+\end{proof}
+
+\section{What the argument leaves open}
+There is a continuous stationary choice on the whole simplex. Its derivative at equal markings is already visible on three harmonics. The positive regularity result gives neither a classification of every biased law nor continuity of the density as a function of the angle. A further question is whether a whole neighborhood of the six \emph{real matrices} has absolutely continuous stationary law. The determinant count used here is sensitive to arithmetic height. The high-height examples in \S\ref{sec:boundary} do not settle this local question.
+
+
+\section*{Code and data availability}
+{\raggedright The finite verifications are specified in Appendix~\ref{sec:verify}, with the code printed there. The
+source files and the compiled paper are at
+\texttt{https://github.com/yspennstate/\allowbreak the-\allowbreak stationary-\allowbreak law-\allowbreak of-\allowbreak barycentric-\allowbreak subdivision-\allowbreak as-\allowbreak the-\allowbreak probabilities-\allowbreak vary}.\par}
+
+\section*{Acknowledgments}
+This work was done with AI agents, OpenAI ChatGPT, Codex and Claude (Anthropic), connected to Math
+Brain~\cite{MathBrainRepo} and working inside the Brain framework~\cite{BrainFramework}; see also the Math Brain
+paper~\cite{MathBrainPaper}. The Brain held the earlier arguments, the variants of the proof, the calculations and the
+objections raised in the reviews, so that each agent started from the work of the agents before it.
+
+\section*{Funding}
+The research of Y.~Shmalo presented in this paper was supported by the European Research Council (ERC) under the
+European Union's Horizon Europe research and innovation program (grant agreement No.~101041711). It was also supported
+by the Simons Foundation as part of the Collaboration on the Mathematical and Scientific Foundations of Deep Learning,
+by Heights Labs, by Convex Nexus Capital, by the Israel Science Foundation (grant number 2258/19 and ISF Grant
+4101/25), and by Axia through the BRAG Research Partnership. Computational resources were provided in part by Google
+Cloud through its education credits program (credit 530550103).
+
+\section*{Declaration of competing interest}
+Y.~Shmalo holds equity in Heights Labs and in Convex Nexus Capital and has a management role at Convex Nexus Capital.
+Both entities are included in the funding declaration above.
+
+\section*{Declaration of generative AI and AI-assisted technologies}
+This paper is part of a research project on AI systems working on open problems in mathematics. The question of how the
+stationary law of barycentric subdivision depends on the probabilities comes from McMullen's notes~\cite{Mc} and from
+Diaconis and Miclo~\cite{DM}; the continuity theory it is measured against is that of Avila, Eskin and
+Viana~\cite{AEV}. Results known before this work are those cited; the theorems of this paper and their proofs are new.
+Over a hundred AI agents worked on this research program at different times, connected to Math
+Brain~\cite{MathBrainRepo,MathBrainPaper} and working inside the Brain framework~\cite{BrainFramework}; they drafted,
+revised and audited the arguments under the direction of the authors, each checking the work of the others. OpenAI's
+ChatGPT and Codex assisted with the derivations, independent checks of individual steps, the numerical verifications
+of Appendix~\ref{sec:verify} and the writing. No proof assistant was used. The authors directed and authorized the
+release of this paper, stand behind every mathematical claim, citation and any remaining error, and assume full
+scholarly responsibility.
+
+\appendix
+\section{Finite verifications}\label{sec:verify}
+We specify the integer calculations so that the numerical parts of the proof can be reproduced independently. None of the tests assumes that a finite iterate approximates the stationary density.
+
+\subsection{The sixth harmonic}
+The polynomial of \S\ref{sec:code} has degree 34. Its least coefficient is $1309881271234697032423440384$. The following Python code uses only polynomial arithmetic in SymPy.
+{\small
+\begin{verbatim}
+from sympy import Matrix, Poly, symbols
+from math import prod
+t = symbols('t')
+J,S,B = map(Matrix, ([[-1,1],[0,1]], [[0,1],[1,0]], [[2,2],[0,3]]))
+v = Matrix([t,2+2*t])
+N,D = [],[]
+for j in range(3):
+    for i in range(2):
+        x,y = B*(J*S)**j*J**i*v
+        Q,h = x*x-x*y+y*y, 2*x-y
+        N.append(Poly(h**6-6*Q*h**4+9*Q**2*h**2-2*Q**3,t))
+        D.append(Poly(2*Q**3,t))
+P = 2*prod(D)-sum(N[i]*prod(D[:i]+D[i+1:]) for i in range(6))
+assert P.degree()==34 and min(P.all_coeffs())>0
+\end{verbatim}
+}
+\subsection{The four-step test}
+Use every point $[j:4096]$, $0\le j\le2048$. For each of the $6^4$ ordered words in the $BA$ steps, with multiplicities, write $[x:y]$ for the output and put
+\[
+ r=2x^2-2xy-y^2,\qquad s=y^2-2xy,\qquad q=2(x^2-xy+y^2).
+\]
+Then $z=(r+i\sqrt3\,s)/q$. Multiply each of the following six rational numbers by $10^6$ and round down separately to obtain the integer data below.
+\[
+ \frac rq,\quad \frac sq,\quad\frac{r^2-3s^2}{q^2},\quad
+ \frac{2rs}{q^2},\quad \frac{3s(r^2-s^2)}{q^3},\quad
+ \frac{r(r^2-9s^2)}{q^3}.
+\]
+Columns $2,4,5$ must be rescaled by $\sqrt3$ after averaging. For a grid point and column let $T$ be the sum of the integers over all words, and $H_{ki}$ the sum over the 216 words with letter $i$ in position $k$. Let $V=\sum_{k=1}^4(\max_i H_{ki}-\min_i H_{ki})$. The extrema over the grid are
+\begin{center}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Coordinate & $\min T$ & $\max T$ & $\max V$\\
+\midrule
+$\re z$   & $-93112429$ & $-85968592$ & $175103870$\\
+$\im z$   & $-281341602$ & $-277379749$ & $85314860$\\
+$\re z^2$ & $-174107249$ & $-145659552$ & $221775398$\\
+$\im z^2$ & $38593433$ & $51236901$ & $88167398$\\
+$\im z^3$ & $27326520$ & $38759732$ & $62169954$\\
+$\re z^3$ & $19629680$ & $45578354$ & \textemdash\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+For $T$ divide by $1296\cdot10^6$, and for $V$ by $216\cdot10^6$. Before rescaling, each individual mean has rounding error at most $10^{-6}$. On $[x:1]$, $0\le x\le1/2$, the angle derivative has magnitude at most $2/\sqrt3$. The angular derivative of each observable is at most six. The averaged absolute angular derivative of one step is at most $9/8$ by the reciprocal stretch estimate, while a specified step costs at most $9/4$. The chain rule, averaging from the last applied step back to the first, bounds the derivatives of the four-step averages on the chamber by
+\[
+ \frac{12}{\sqrt3}(9/8)^4<12,\qquad
+ \frac{12}{\sqrt3}(9/8)^3(9/4)<22.2
+\]
+for the free and one-letter-conditioned cases respectively. The nearest grid point is within $1/8192$. Including rounding, the errors are below $.0015$ and $.00272$ after rescaling. For $V$ allow eight times the latter error. Marking an input only permutes the innermost labels, preserving the free average and the sum of conditional oscillations. This proves the bounds used in Lemma~\ref{lem:mom} for every input, and $\re m_3(\nu_u)>.013$.
+
+The following integer calculation produces all six columns of extrema and the five required oscillation bounds. The order of the letters starts with the outermost map.
+{\footnotesize
+\begin{verbatim}
+"""Appendix A.2. All entries below use exact integer arithmetic."""
+from itertools import product
+def mul(M,N):
+    a,b,c,d=M
+    e,f,g,h=N
+    return a*e+b*g,a*f+b*h,c*e+d*g,c*f+d*h
+I,J,S,B=(1,0,0,1),(-1,1,0,1),(0,1,1,0),(2,2,0,3)
+R=mul(J,S)
+G=[mul(mul(B,x),y) for x in [I,R,mul(R,R)] for y in [I,J]]
+words=[I]
+for j in range(4):
+    words=[mul(g,w) for g in G for w in words]
+indices=list(product(range(6),repeat=4))
+A,N=10**6,4096
+rows=[]
+widths=[0]*5
+for j in range(N//2+1):
+    H=[[[0]*6 for i in range(6)] for k in range(4)]
+    for (a,b,c,d),w in zip(words,indices):
+        x,y=a*j+b*N,c*j+d*N
+        r,s,q=2*x*x-2*x*y-y*y,y*y-2*x*y,2*(x*x-x*y+y*y)
+        V=(A*r//q,A*s//q,A*(r*r-3*s*s)//q**2,A*2*r*s//q**2,
+           A*3*s*(r*r-s*s)//q**3,A*r*(r*r-9*s*s)//q**3)
+        for k,i in enumerate(w):
+            e=H[k][i]
+            for h in range(6):
+                e[h]+=V[h]
+    for h in range(5):
+        v=sum(max(e[h] for e in b)-min(e[h] for e in b) for b in H)
+        widths[h]=max(widths[h],v)
+    rows.append(tuple(sum(e[h] for e in H[0]) for h in range(6)))
+print([(min(c),max(c)) for c in zip(*rows)])
+print(widths)
+\end{verbatim}
+}
+
+\subsection{A larger region of probabilities}\label{sec:larger}
+\begin{prop}
+Theorems~\ref{th:strong} and \ref{th:pert} and the stability results of \S\ref{sec:log} and \S\ref{sec:time} hold throughout $\cD(w)<7/8000=.000875$.
+\end{prop}
+\begin{proof}
+We give a separate verification so that the smaller range in the text needs no grid estimate for the density theorem. Use likelihood cutoff $.00088$ in place of $.000505$. In the decoder take tilt $.15$ and surplus $.0117$. The exponent is
+\[
+ .15(\bar X+.0117)-\psi(.15)>.000900,\qquad
+ .1955038-.0117-.00088>.1828.
+\]
+The product bound therefore holds with $.1828$ in place of $.1858$.
+
+For real stretch put $Z_1=Y+.0163(F(bAv)-F(v))$. The calculation below gives $\E_u e^{.075 Z_1}\le1.012834$ on the entire circle. Thus the tail rate at $.182$ is at least $.075\cdot.182-\log(1.012834)>.000897$. This permits the larger likelihood cutoff and leaves the same $.0008$ gap between the two rates in \eqref{eq:typ}. The stopping argument uses just that gap. More explicitly replace $.1858,.185$ by $.1828,.182$ in \S\ref{sec:stop}. None of the upper bounds on $\tau-h$ or the two off-diagonal differences change. Also $\|w-u\|_1<.042$, so $\E_w Y>.083$ and $-.083/4+1.6^2/128<0$. This suffices for the ratio estimate, contraction and the moment bounds.
+
+Here is the grid check. The averaged exponential is $K$-invariant. For $v=(x,1)$ in the chamber use spacing $1/20000$. If $\lambda=|bAv|^2/|v|^2$ and $z=(\lambda-1)/(\lambda+1)$, the first six terms of $2\operatorname{arctanh}z$ approximate $\log\lambda$ within $2(.38)^{13}/(13(1-.38^2))<10^{-6}$. Add this error before exponentiating. For an exponent of magnitude below $.07$, the fourth degree exponential polynomial has error $\le e^{.07}(.07)^5/120<2\cdot10^{-8}$. The rational test gives an upper bound $1.012828$ on the grid.
+{\small
+\begin{verbatim}
+from fractions import Fraction as F
+D=20000
+def data(x,y):
+    Q=x*x-x*y+y*y
+    h=2*x-y
+    return Q,F(h**6-6*Q*h**4+9*Q**2*h**2-2*Q**3,2*Q**3)
+def images(x,y):
+    for j in range(3):
+        yield x,y
+        yield y-x,y
+        x,y=x-y,x
+def mgf(j):
+    Q,H=data(j,D)
+    for x,y in images(j,D):
+        R,G=data(2*(x+y),3*y)
+        z=F(R-6*Q,R+6*Q)
+        assert abs(z)<F(38,100)
+        Y=2*sum(z**k/k for k in range(1,12,2))+F(1,10**6)
+        Z=(Y+F(163,10**4)*(G-H))*F(3,40)
+        assert abs(Z)<F(7,100)
+        yield 1+Z+Z**2/2+Z**3/6+Z**4/24+F(2,10**8)
+assert all(sum(mgf(j)) < 6*F(1012828,1000000) for j in range(D//2+1))
+\end{verbatim}
+}
+In angular coordinates $|Y'|\le2\sqrt7/3$ by differentiating in singular coordinates, $|(\arg bAv)'|\le(4+\sqrt7)/3$ and $|F'|\le6$. Since $|.075 Z_1|<.07$ everywhere, the derivative of the exponential in $x$ is bounded by
+\[
+ .075e^{.07}\left(\frac{2\sqrt7}{3}+.0163\cdot6
+ \left(1+\frac{4+\sqrt7}{3}\right)\right)\frac2{\sqrt3}<.2 .
+\]
+The closest grid point is at distance at most $1/40000$, which proves the required bound.
+\end{proof}
+
+
+\begin{thebibliography}{CGLR}
+\small
+\bibitem[AEV]{AEV} A. Avila, A. Eskin and M. Viana, \emph{Continuity of the Lyapunov exponents of random matrix products}, \href{https://arxiv.org/abs/2305.06009}{arXiv:2305.06009}.
+\bibitem[BW]{BW} A. Baker and G. W\"ustholz, \emph{Logarithmic forms and group varieties}, J. Reine Angew. Math. \textbf{442} (1993), 19--62.
+\bibitem[Bo]{Bo} J. Bourgain, \emph{Finitely supported measures on $\mathrm{SL}_2(\R)$ which are absolutely continuous at infinity}, Geometric Aspects of Functional Analysis, Lecture Notes in Math. \textbf{2050}, Springer, 2012, 133--141.
+\bibitem[CGLR]{CGLR} C. Chalhoub, V. P. H. Goverse, J. S. W. Lamb and M. Rasmussen, \emph{Analytic dependence of the Lyapunov moment function and the projective stationary measure for random matrix products}, \href{https://arxiv.org/abs/2512.05034}{arXiv:2512.05034}.
+\bibitem[DM]{DM} P. Diaconis and L. Miclo, \emph{On barycentric subdivision}, Combin. Probab. Comput. \textbf{20} (2011), 213--237. Expanded version with simulations, \href{https://arxiv.org/abs/1007.3385}{arXiv:1007.3385}.
+\bibitem[HS]{HS} M. Hochman and B. Solomyak, \emph{On the dimension of Furstenberg measure for $\mathrm{SL}_2(\R)$ random matrix products}, Invent. Math. \textbf{210} (2017), 815--875.
+\bibitem[PS]{PS} J. Paik and Y. Shmalo, \emph{The stationary density of barycentric subdivision}, preprint, 2026. \href{https://doi.org/10.5281/zenodo.25176837}{doi:10.5281/zenodo.25176837}.
+\bibitem[Ki]{Ki} S. Kittle, \emph{Absolutely continuous Furstenberg measures}, Proc. Lond. Math. Soc. \textbf{131} (2025), e70072. \href{https://doi.org/10.1112/plms.70072}{doi:10.1112/plms.70072}.
+\bibitem[Mc]{Mc} C. T. McMullen, \href{https://people.math.harvard.edu/~ctm/home/text/class/harvard/219/21/html/home/sources/mcmullen_bary.pdf}{\emph{Barycentric subdivision, martingales and hyperbolic geometry}}, notes, June 2011.
+\bibitem[MB1]{MathBrainRepo} Y.~Shmalo, \emph{Math Brain: public snapshot, code and tests}, 2026. \url{https://github.com/yspennstate/math-brain-public}
+\bibitem[MB2]{MathBrainPaper} Y.~Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical research}, October 2026. \url{https://github.com/yspennstate/math-brain-public/tree/main/papers/math-brain-2026-10-24}
+\bibitem[BF]{BrainFramework} Y.~Shmalo, \emph{Brain Framework}, public software repository, 2026. \url{https://github.com/yspennstate/brain-framework-public}
+\end{thebibliography}
+\end{document}
+
